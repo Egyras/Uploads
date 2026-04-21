@@ -1,0 +1,1583 @@
+apiVersion: v1
+items:
+- apiVersion: core.openstack.org/v1beta1
+  kind: OpenStackControlPlane
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"core.openstack.org/v1beta1","kind":"OpenStackControlPlane","metadata":{"annotations":{},"name":"openstack-control-plane","namespace":"openstack"},"spec":{"barbican":{"apiOverride":{"route":{}},"enabled":true,"template":{"barbicanAPI":{"override":{"service":{"internal":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}}},"replicas":3},"barbicanKeystoneListener":{"replicas":1},"barbicanWorker":{"replicas":3},"databaseInstance":"openstack","secret":"osp-secret"}},"cinder":{"apiOverride":{"route":{}},"template":{"cinderAPI":{"override":{"service":{"internal":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}}},"replicas":3},"cinderBackup":{"networkAttachments":["storage"],"replicas":0},"cinderScheduler":{"replicas":1},"cinderVolumes":{"ceph":{"customServiceConfig":"[DEFAULT]\nenabled_backends=ceph\n[ceph]\nvolume_backend_name=ceph\nvolume_driver=cinder.volume.drivers.rbd.RBDDriver\nrbd_ceph_conf=/etc/ceph/ceph.conf\nrbd_user=openstack\nrbd_pool=volumes\nrbd_flatten_volume_from_snapshot=False\nrbd_secret_uuid=6ac59560-987c-11f0-942b-5000e6492e34 \n","networkAttachments":["storage"],"replicas":1}},"databaseInstance":"openstack","secret":"osp-secret"}},"dns":{"template":{"options":[{"key":"server","values":["83.171.22.2"]},{"key":"server","values":["83.171.22.22"]}],"override":{"service":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"ctlplane","metallb.universe.tf/allow-shared-ip":"ctlplane","metallb.universe.tf/loadBalancerIPs":"10.1.3.80"}},"spec":{"type":"LoadBalancer"}}},"replicas":2}},"extraMounts":[{"extraVol":[{"extraVolType":"Ceph","mounts":[{"mountPath":"/etc/ceph","name":"ceph","readOnly":true}],"propagation":["CinderVolume","GlanceAPI","ManilaShare"],"volumes":[{"name":"ceph","projected":{"sources":[{"secret":{"name":"ceph-conf-files"}}]}}]}],"name":"v1","region":"r1"}],"galera":{"templates":{"openstack":{"replicas":3,"secret":"osp-secret","storageRequest":"5000M"},"openstack-cell1":{"replicas":3,"secret":"osp-secret","storageRequest":"5000M"}}},"glance":{"apiOverrides":{"default":{"route":{}}},"enabled":true,"template":{"customServiceConfig":"[DEFAULT]\nenabled_backends = default_backend:rbd\n[glance_store]\ndefault_backend = default_backend\n[default_backend]\nrbd_store_ceph_conf = /etc/ceph/ceph.conf\nstore_description = \"RBD backend\"\nrbd_store_pool = images\nrbd_store_user = openstack\n","databaseAccount":"glance","databaseInstance":"openstack","glanceAPIs":{"default":{"networkAttachments":["storage"],"override":{"service":{"internal":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}}},"replicas":3}},"keystoneEndpoint":"default","secret":"osp-secret","storage":{"storageRequest":"10G"}}},"horizon":{"apiOverride":{},"enabled":true,"template":{"customServiceConfig":"","memcachedInstance":"memcached","override":{},"preserveJobs":false,"replicas":2,"resources":{},"secret":"osp-secret","tls":{}}},"ironic":{"enabled":true,"template":{"customServiceConfig":"[DEFAULT]\ndefault_network_interface=neutron\n","databaseInstance":"openstack","ironicAPI":{"override":{"service":{"internal":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}}},"replicas":null},"ironicConductors":[{"customServiceConfig":"[DEFAULT]\ndefault_network_interface=neutron\n[neutron]\ncleaning_network = baremetal\nprovisioning_network = baremetal\nrescuing_network = baremetal\n","networkAttachments":["ocprovisioning"],"provisionNetwork":"ocprovisioning","replicas":1,"storageRequest":"10G"}],"ironicInspector":{"inspectionNetwork":"ocprovisioning","networkAttachments":["ocprovisioning"],"replicas":1},"ironicNeutronAgent":{"replicas":1},"rpcTransport":"oslo","secret":"osp-secret"}},"keystone":{"apiOverride":{"route":{}},"template":{"databaseInstance":"openstack","override":{"service":{"internal":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}}},"replicas":3,"secret":"osp-secret"}},"memcached":{"templates":{"memcached":{"replicas":3}}},"neutron":{"apiOverride":{"route":{}},"template":{"databaseInstance":"openstack","networkAttachments":["internalapi"],"override":{"service":{"internal":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}}},"replicas":3,"secret":"osp-secret"}},"nova":{"apiOverride":{"route":{}},"template":{"apiServiceTemplate":{"override":{"service":{"internal":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}}},"replicas":3},"cellTemplates":{"cell0":{"cellDatabaseAccount":"nova-cell0","cellDatabaseInstance":"openstack","cellMessageBusInstance":"rabbitmq","hasAPIAccess":true},"cell1":{"cellDatabaseAccount":"nova-cell1","cellDatabaseInstance":"openstack-cell1","cellMessageBusInstance":"rabbitmq-cell1","hasAPIAccess":true,"noVNCProxyServiceTemplate":{"enabled":true,"networkAttachments":["internalapi","ctlplane"]},"novaComputeTemplates":{"compute-ironic":{"computeDriver":"ironic.IronicDriver"}}}},"metadataServiceTemplate":{"override":{"service":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}},"replicas":3},"schedulerServiceTemplate":{"override":{"service":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}},"replicas":3},"secret":"osp-secret"}},"ovn":{"template":{"ovnController":{"nicMappings":{"datacentre":"tenant"}},"ovnDBCluster":{"ovndbcluster-nb":{"dbType":"NB","networkAttachment":"internalapi","replicas":3,"storageRequest":"10G"},"ovndbcluster-sb":{"dbType":"SB","networkAttachment":"internalapi","storageRequest":"10G"}},"ovnNorthd":{"networkAttachment":"internalapi"}}},"placement":{"apiOverride":{"route":{}},"template":{"databaseInstance":"openstack","override":{"service":{"internal":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}}},"replicas":3,"secret":"osp-secret"}},"rabbitmq":{"templates":{"rabbitmq":{"override":{"service":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.85"}},"spec":{"type":"LoadBalancer"}}},"replicas":3},"rabbitmq-cell1":{"override":{"service":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.86"}},"spec":{"type":"LoadBalancer"}}},"replicas":3}}},"secret":"osp-secret","storageClass":"ceph-block","swift":{"enabled":true,"proxyOverride":{"route":{}},"template":{"swiftProxy":{"networkAttachments":["storage"],"override":{"service":{"internal":{"metadata":{"annotations":{"metallb.universe.tf/address-pool":"internalapi","metallb.universe.tf/allow-shared-ip":"internalapi","metallb.universe.tf/loadBalancerIPs":"10.1.4.80"}},"spec":{"type":"LoadBalancer"}}}},"replicas":1},"swiftRing":{"ringReplicas":1},"swiftStorage":{"networkAttachments":["storage"],"replicas":1,"storageRequest":"10Gi"}}},"telemetry":{"enabled":true,"template":{"autoscaling":{"aodh":{"databaseAccount":"aodh","databaseInstance":"openstack","passwordSelector":{"aodhService":"AodhPassword"},"rabbitMqClusterName":"rabbitmq","secret":"osp-secret","serviceUser":"aodh"},"enabled":false,"heatInstance":"heat"},"ceilometer":{"enabled":false,"secret":"osp-secret"},"logging":{"enabled":false,"ipaddr":"10.1.4.80"},"metricStorage":{"dashboardsEnabled":true,"dataplaneNetwork":"ctlplane","enabled":true,"monitoringStack":{"alertingEnabled":true,"dashboardsEnabled":true,"scrapeInterval":"30s","storage":{"persistent":{"pvcStorageRequest":"20G"},"retention":"30d","strategy":"persistent"}},"networkAttachments":["ctlplane"]}}}}}
+    creationTimestamp: "2025-12-03T07:24:55Z"
+    finalizers:
+    - openstack.org/openstackcontrolplane
+    generation: 168
+    labels:
+      core.openstack.org/openstackcontrolplane: ""
+      oidc-reapply: "2103"
+    name: openstack-control-plane
+    namespace: openstack
+    resourceVersion: "970716265"
+    uid: 02ed9ff5-94a6-4397-828a-9620ba4cd0aa
+  spec:
+    barbican:
+      apiOverride:
+        route:
+          metadata:
+            annotations:
+              api.barbican.openstack.org/timeout: 90s
+              haproxy.router.openshift.io/timeout: 90s
+      enabled: true
+      template:
+        apiTimeout: 90
+        barbicanAPI:
+          apiTimeout: 0
+          enableSecureRBAC: true
+          override:
+            service:
+              internal:
+                metadata:
+                  annotations:
+                    metallb.universe.tf/address-pool: internalapi
+                    metallb.universe.tf/allow-shared-ip: internalapi
+                    metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+                spec:
+                  type: LoadBalancer
+          replicas: 3
+          resources: {}
+          tls:
+            api:
+              internal: {}
+              public: {}
+        barbicanKeystoneListener:
+          replicas: 1
+          resources: {}
+        barbicanWorker:
+          replicas: 3
+          resources: {}
+        customServiceConfig: |
+          [queue]
+          enable = False
+        databaseAccount: barbican
+        databaseInstance: openstack
+        globalDefaultSecretStore: simple_crypto
+        passwordSelectors:
+          pkcs11pin: PKCS11Pin
+          service: BarbicanPassword
+          simplecryptokek: BarbicanSimpleCryptoKEK
+        preserveJobs: false
+        rabbitMqClusterName: rabbitmq
+        secret: osp-secret
+        serviceAccount: ""
+        serviceUser: barbican
+        simpleCryptoBackendSecret: osp-secret
+    cinder:
+      apiOverride:
+        route:
+          metadata:
+            annotations:
+              api.cinder.openstack.org/timeout: 60s
+              haproxy.router.openshift.io/timeout: 60s
+      enabled: true
+      template:
+        apiTimeout: 60
+        cinderAPI:
+          override:
+            service:
+              internal:
+                metadata:
+                  annotations:
+                    metallb.universe.tf/address-pool: internalapi
+                    metallb.universe.tf/allow-shared-ip: internalapi
+                    metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+                spec:
+                  type: LoadBalancer
+          replicas: 3
+          resources: {}
+          tls:
+            api:
+              internal: {}
+              public: {}
+        cinderBackup:
+          networkAttachments:
+          - storage
+          replicas: 0
+          resources: {}
+        cinderScheduler:
+          replicas: 1
+          resources: {}
+        cinderVolumes:
+          ceph:
+            customServiceConfig: |
+              [DEFAULT]
+              enabled_backends=ceph
+              [ceph]
+              volume_backend_name=ceph
+              volume_driver=cinder.volume.drivers.rbd.RBDDriver
+              rbd_ceph_conf=/etc/ceph/ceph.conf
+              rbd_user=openstack
+              rbd_pool=volumes
+              rbd_flatten_volume_from_snapshot=False
+              rbd_secret_uuid=6ac59560-987c-11f0-942b-5000e6492e34
+            networkAttachments:
+            - storage
+            replicas: 1
+            resources: {}
+          ceph-hdd:
+            customServiceConfig: |
+              [DEFAULT]
+              enabled_backends=ceph-hdd
+              [ceph-hdd]
+              volume_backend_name=ceph-hdd
+              volume_driver=cinder.volume.drivers.rbd.RBDDriver
+              rbd_ceph_conf=/etc/ceph/ceph.conf
+              rbd_user=openstack
+              rbd_pool=volumes-hdd
+              rbd_flatten_volume_from_snapshot=False
+              rbd_secret_uuid=6ac59560-987c-11f0-942b-5000e6492e34
+            networkAttachments:
+            - storage
+            replicas: 1
+            resources: {}
+        customServiceConfig: |
+          [key_manager]
+          backend = barbican
+          barbican_version = v1
+        databaseAccount: cinder
+        databaseInstance: openstack
+        dbPurge:
+          age: 30
+          schedule: 1 0 * * *
+        memcachedInstance: memcached
+        passwordSelectors:
+          service: CinderPassword
+        preserveJobs: false
+        rabbitMqClusterName: rabbitmq
+        secret: osp-secret
+        serviceUser: cinder
+      uniquePodNames: false
+    designate:
+      apiOverride: {}
+      enabled: false
+    dns:
+      enabled: true
+      template:
+        dnsDataLabelSelectorValue: dnsdata
+        options:
+        - key: server
+          values:
+          - 83.171.22.2
+        - key: server
+          values:
+          - 83.171.22.22
+        override:
+          service:
+            metadata:
+              annotations:
+                metallb.universe.tf/address-pool: ctlplane
+                metallb.universe.tf/allow-shared-ip: ctlplane
+                metallb.universe.tf/loadBalancerIPs: 10.1.3.80
+            spec:
+              type: LoadBalancer
+        replicas: 2
+    extraMounts:
+    - extraVol:
+      - extraVolType: Ceph
+        mounts:
+        - mountPath: /etc/ceph
+          name: ceph
+          readOnly: true
+        propagation:
+        - CinderVolume
+        - GlanceAPI
+        - ManilaShare
+        volumes:
+        - name: ceph
+          projected:
+            sources:
+            - secret:
+                name: ceph-conf-files
+      name: v1
+      region: r1
+    galera:
+      enabled: true
+      templates:
+        openstack:
+          customServiceConfig: |
+            [mysqld]
+            max_connections=2000
+          logToDisk: false
+          replicas: 3
+          resources: {}
+          secret: osp-secret
+          storageClass: ceph-block
+          storageRequest: 5000M
+          tls: {}
+        openstack-cell1:
+          customServiceConfig: |
+            [mysqld]
+            max_connections=2000
+          logToDisk: false
+          replicas: 3
+          resources: {}
+          secret: osp-secret
+          storageClass: ceph-block
+          storageRequest: 5000M
+          tls: {}
+    glance:
+      apiOverrides:
+        default:
+          route:
+            metadata:
+              annotations:
+                api.glance.openstack.org/timeout: 60s
+                haproxy.router.openshift.io/timeout: 60s
+      enabled: true
+      template:
+        apiTimeout: 60
+        customServiceConfig: |
+          [DEFAULT]
+          enabled_backends = default_backend:rbd
+          [glance_store]
+          default_backend = default_backend
+          [default_backend]
+          rbd_store_ceph_conf = /etc/ceph/ceph.conf
+          store_description = "RBD backend"
+          rbd_store_pool = images
+          rbd_store_user = openstack
+        databaseAccount: glance
+        databaseInstance: openstack
+        dbPurge:
+          age: 30
+          schedule: 1 0 * * *
+        glanceAPIs:
+          default:
+            apiTimeout: 60
+            containerImage: quay.io/podified-antelope-centos9/openstack-glance-api@sha256:5d90f7f05317b85fb51869530216c83ea4bd625c2511678552cb94bf0e91a6ec
+            imageCache:
+              cleanerScheduler: '*/30 * * * *'
+              prunerScheduler: 1 0 * * *
+              size: ""
+            networkAttachments:
+            - storage
+            override:
+              service:
+                internal:
+                  metadata:
+                    annotations:
+                      metallb.universe.tf/address-pool: internalapi
+                      metallb.universe.tf/allow-shared-ip: internalapi
+                      metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+                  spec:
+                    type: LoadBalancer
+            replicas: 3
+            resources: {}
+            storage: {}
+            tls:
+              api:
+                internal: {}
+                public: {}
+            type: split
+        imageCache:
+          cleanerScheduler: ""
+          prunerScheduler: ""
+          size: ""
+        keystoneEndpoint: default
+        memcachedInstance: memcached
+        passwordSelectors:
+          service: GlancePassword
+        preserveJobs: false
+        quotas:
+          imageCountTotal: 0
+          imageCountUpload: 0
+          imageSizeTotal: 0
+          imageStageTotal: 0
+        secret: osp-secret
+        serviceUser: glance
+        storage:
+          external: true
+          storageRequest: 10G
+      uniquePodNames: false
+    heat:
+      apiOverride:
+        route:
+          metadata:
+            annotations:
+              api.heat.openstack.org/timeout: 60s
+              haproxy.router.openshift.io/timeout: 60s
+      cnfAPIOverride:
+        route:
+          metadata:
+            annotations:
+              api.heat.openstack.org/timeout: 60s
+              haproxy.router.openshift.io/timeout: 60s
+      enabled: true
+      template:
+        apiTimeout: 60
+        databaseAccount: heat
+        databaseInstance: openstack
+        heatAPI:
+          override:
+            service:
+              internal:
+                metadata:
+                  annotations:
+                    metallb.universe.tf/address-pool: internalapi
+                    metallb.universe.tf/allow-shared-ip: internalapi
+                    metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+                spec:
+                  type: LoadBalancer
+          replicas: 1
+          resources: {}
+          tls:
+            api:
+              internal: {}
+              public: {}
+        heatCfnAPI:
+          override:
+            service:
+              internal:
+                metadata:
+                  annotations:
+                    metallb.universe.tf/address-pool: internalapi
+                    metallb.universe.tf/allow-shared-ip: internalapi
+                    metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+                spec:
+                  type: LoadBalancer
+          replicas: 1
+          resources: {}
+          tls:
+            api:
+              internal: {}
+              public: {}
+        heatEngine:
+          replicas: 1
+          resources: {}
+        memcachedInstance: memcached
+        passwordSelectors:
+          authEncryptionKey: HeatAuthEncryptionKey
+          service: HeatPassword
+          stackDomainAdminPassword: HeatStackDomainAdminPassword
+        preserveJobs: false
+        rabbitMqClusterName: rabbitmq
+        secret: osp-secret
+        serviceUser: heat
+    horizon:
+      apiOverride: {}
+      enabled: true
+      template:
+        customServiceConfig: |
+          OPENSTACK_HOST = "keystone-public-openstack.apps.mgmt-okd.digidefence.ktu.edu"
+          OPENSTACK_KEYSTONE_URL = "https://keystone-public-openstack.apps.mgmt-okd.digidefence.ktu.edu/v3"
+
+          # ?? THIS IS THE CRITICAL LINE THAT STOPS .svc REDIRECTS
+          WEBSSO_KEYSTONE_URL = "https://keystone-public-openstack.apps.mgmt-okd.digidefence.ktu.edu/v3"
+
+          WEBSSO_ENABLED = True
+          WEBSSO_INITIAL_CHOICE = "credentials"
+          WEBSSO_CHOICES = (
+            ("credentials", "Keystone Credentials"),
+            ("openid", "Keycloak Login"),
+          )
+          WEBSSO_IDP_MAPPING = {
+            "openid": ("keycloak", "openid"),
+          }
+
+          # Enable operation/audit logging for user actions
+          OPERATION_LOG_ENABLED = True
+          OPERATION_LOG_OPTIONS = {
+              'mask_password': True,
+              'target_methods': ['POST', 'PUT', 'DELETE'],
+              'ignored_urls': ['/static/', '/js/', '/favicon.ico', '/header/'],
+              'format': '[%(client_ip)s] [%(domain_name)s] [%(project_name)s] [%(user_name)s] [%(method)s] [%(request_url)s] [%(message)s]',
+          }
+
+          # Fix SSL verification warnings for internal services
+          OPENSTACK_SSL_NO_VERIFY = False
+          OPENSTACK_SSL_CACERT = '/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem'
+        extraMounts: []
+        memcachedInstance: memcached
+        override: {}
+        preserveJobs: false
+        replicas: 2
+        resources:
+          limits:
+            cpu: "2"
+            memory: 4Gi
+          requests:
+            cpu: "1"
+            memory: 2Gi
+        secret: osp-secret
+        tls: {}
+    ironic:
+      apiOverride:
+        route:
+          metadata:
+            annotations:
+              api.ironic.openstack.org/timeout: 60s
+              haproxy.router.openshift.io/timeout: 60s
+      enabled: true
+      inspectorOverride:
+        route:
+          metadata:
+            annotations:
+              haproxy.router.openshift.io/timeout: 60s
+              inspector.ironic.openstack.org/timeout: 60s
+      template:
+        apiTimeout: 60
+        customServiceConfig: |
+          [DEFAULT]
+          default_network_interface=flat
+          enabled_network_interfaces=flat,neutron,noop
+
+          [api]
+          public_endpoint=http://10.1.7.134:6385
+
+          [conductor]
+          api_url=http://10.1.7.134:6385
+
+          [agent]
+          deploy_logs_local_path=/var/lib/ironic/ramdisk-logs
+          verify_ca = False
+          agent_insecure = True
+
+          [pxe]
+          uefi_pxe_bootfile_name=snponly.efi
+          pxe_bootfile_name=undionly.kpxe
+          # let ironic generate ipa-api-url from public_endpoint
+          kernel_append_params=ipa-insecure=1
+        databaseAccount: ironic
+        databaseInstance: openstack
+        graphicalConsoles: Disabled
+        ironicAPI:
+          customServiceConfig: |
+            [api]
+            host = 0.0.0.0
+            [agent]
+            verify_ca = False
+          networkAttachments:
+          - ocprovisioning
+          override:
+            service:
+              internal:
+                metadata:
+                  annotations:
+                    metallb.universe.tf/address-pool: internalapi
+                    metallb.universe.tf/allow-shared-ip: internalapi
+                    metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+                spec:
+                  type: LoadBalancer
+          replicas: 1
+          resources: {}
+          tls:
+            api:
+              internal: {}
+              public: {}
+        ironicConductors:
+        - conductorGroup: ""
+          customServiceConfig: |
+            [DEFAULT]
+            default_network_interface=flat
+            enabled_network_interfaces=flat,neutron,noop
+
+            [conductor]
+            api_url=http://10.1.7.134:6385
+            [agent]
+            deploy_logs_local_path=/var/lib/ironic/ramdisk-logs
+            verify_ca = False
+            agent_insecure = True
+            auto_tls_allowed_clock_skew = 3600
+            [pxe]
+            uefi_pxe_bootfile_name=snponly.efi
+            pxe_bootfile_name=undionly.kpxe
+            kernel_append_params=ipa-insecure=1 ipa-auto-tls-allowed-clock-skew=3600 ipa-enable-tls=False ipa-ntp-server=ntp.litnet.lt
+          defaultConfigOverwrite:
+            dnsmasq.conf: |
+              # Disable listening for DNS
+              #port=0
+              port=53
+              log-queries
+              enable-tftp
+              tftp-root=/var/lib/ironic/tftpboot
+
+              log-dhcp
+
+              ### BLOCK_PODINDEX_0_BEGIN ###
+              # DHCP Range 10.1.7.20 - 10.1.7.59
+              dhcp-range=set:provisioning-deploy,10.1.7.20,10.1.7.59,255.255.255.0,10m
+              dhcp-option=tag:provisioning-deploy,option:router,10.1.7.1
+              ### BLOCK_PODINDEX_0_END ###
+
+              # Disable DNS over provisioning network
+              dhcp-option=6,10.1.7.131
+
+              conf-dir=/etc/dnsmasq.d
+              log-facility=-
+              user=root
+
+              # Boot for Etherboot gPXE. The idea is to send two different
+              # filenames, the first loads gPXE, and the second tells gPXE what to
+              # load. The dhcp-match sets the gpxe tag for requests from gPXE.
+              dhcp-userclass=set:gpxe,"gPXE"
+              dhcp-boot=tag:gpxe,/ipxe.pxe
+
+              dhcp-match=set:ipxe,175 # iPXE sends a 175 option.
+              dhcp-match=set:efi,option:client-arch,7
+              dhcp-match=set:efi,option:client-arch,9
+              dhcp-match=set:efi,option:client-arch,11
+
+              # Critical: dhcp-boot directives for EFI and BIOS boot
+              dhcp-boot=tag:efi,tag:!ipxe,snponly.efi
+              dhcp-boot=tag:!efi,undionly.kpxe,localhost.localdomain,10.1.7.131
+              # iPXE chainloading to HTTP boot
+              dhcp-boot=tag:ipxe,http://10.1.7.131:8088/boot.ipxe
+              address=/ironic-internal.openstack.svc/10.1.7.134
+          dhcpRanges:
+          - cidr: 10.1.7.0/24
+            end: 10.1.7.59
+            gateway: 10.1.7.1
+            name: provisioning-deploy
+            start: 10.1.7.20
+          networkAttachments:
+          - ocprovisioning
+          provisionNetwork: ocprovisioning
+          replicas: 1
+          resources: {}
+          storageClass: ceph-block
+          storageRequest: 10G
+        ironicInspector:
+          customServiceConfig: '# add your customization here'
+          databaseAccount: ironic-inspector
+          dhcpRanges:
+          - cidr: 10.1.7.0/24
+            end: 10.1.7.70
+            gateway: 10.1.7.1
+            name: provisioning-inspect
+            start: 10.1.7.60
+          inspectionNetwork: ocprovisioning
+          networkAttachments:
+          - ocprovisioning
+          override: {}
+          passwordSelectors:
+            service: IronicInspectorPassword
+          preserveJobs: true
+          replicas: 1
+          resources: {}
+          serviceUser: ironic-inspector
+          tls:
+            api:
+              internal: {}
+              public: {}
+        ironicNeutronAgent:
+          customServiceConfig: '# add your customization here'
+          rabbitMqClusterName: rabbitmq
+          replicas: 1
+          resources: {}
+        passwordSelectors:
+          service: IronicPassword
+        preserveJobs: true
+        rabbitMqClusterName: rabbitmq
+        rpcTransport: oslo
+        secret: osp-secret
+        serviceUser: ironic
+        standalone: false
+        storageClass: ceph-block
+    keystone:
+      apiOverride:
+        route:
+          metadata:
+            annotations:
+              api.keystone.openstack.org/timeout: 60s
+              haproxy.router.openshift.io/timeout: 60s
+      enabled: true
+      template:
+        adminProject: admin
+        adminUser: admin
+        apiTimeout: 60
+        customServiceConfig: |-
+          [auth]
+          methods = password,token,openid,mapped,application_credential
+
+          [federation]
+          remote_id_attribute = HTTP_OIDC_ISS
+          trusted_dashboard = https://horizon-openstack.apps.mgmt-okd.digidefence.ktu.edu/dashboard/auth/websso/
+        databaseAccount: keystone
+        databaseInstance: openstack
+        enableSecureRBAC: true
+        extraMounts: []
+        federatedRealmConfig: ""
+        fernetMaxActiveKeys: 5
+        fernetRotationDays: 1
+        httpdCustomization:
+          customConfigSecret: keystone-httpd-oidc-secret
+          processNumber: 3
+        memcachedInstance: memcached
+        override:
+          service:
+            internal:
+              metadata:
+                annotations:
+                  metallb.universe.tf/address-pool: internalapi
+                  metallb.universe.tf/allow-shared-ip: internalapi
+                  metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+              spec:
+                type: LoadBalancer
+        passwordSelectors:
+          admin: AdminPassword
+        preserveJobs: false
+        rabbitMqClusterName: rabbitmq
+        region: regionOne
+        replicas: 3
+        resources: {}
+        secret: osp-secret
+        tls:
+          api:
+            internal: {}
+            public: {}
+        trustFlushArgs: ""
+        trustFlushSchedule: 1 * * * *
+        trustFlushSuspend: false
+    manila:
+      apiOverride:
+        route:
+          metadata:
+            annotations:
+              api.manila.openstack.org/timeout: 60s
+              haproxy.router.openshift.io/timeout: 60s
+      enabled: true
+      template:
+        apiTimeout: 60
+        customServiceConfig: |
+          [DEFAULT]
+          enabled_share_protocols=NFS,CIFS,CEPHFS
+        databaseAccount: manila
+        databaseInstance: openstack
+        dbPurge:
+          age: 30
+          schedule: 1 0 * * *
+        debug:
+          dbPurge: false
+        manilaAPI:
+          customServiceConfig: |
+            [DEFAULT]
+            enabled_share_protocols=NFS,CIFS,CEPHFS
+            [database]
+            connection_recycle_time = 540
+            max_pool_size = 5
+            max_overflow = 10
+          override:
+            service:
+              internal:
+                metadata:
+                  annotations:
+                    metallb.universe.tf/address-pool: internalapi
+                    metallb.universe.tf/allow-shared-ip: internalapi
+                    metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+                spec:
+                  type: LoadBalancer
+          replicas: 3
+          resources: {}
+          tls:
+            api:
+              internal: {}
+              public: {}
+        manilaScheduler:
+          customServiceConfig: |
+            [database]
+            connection_recycle_time = 540
+            max_pool_size = 5
+            max_overflow = 10
+          replicas: 1
+          resources: {}
+        manilaShares:
+          cephfs:
+            customServiceConfig: |
+              [DEFAULT]
+              enabled_share_backends=cephfs
+              enabled_share_protocols=cephfs
+              [cephfs]
+              driver_handles_share_servers=False
+              share_backend_name=cephfs
+              share_driver=manila.share.drivers.cephfs.driver.CephFSDriver
+              cephfs_conf_path=/etc/ceph/ceph.conf
+              cephfs_auth_id=manila
+              cephfs_cluster_name=ceph
+              cephfs_protocol_helper_type=CEPHFS
+              cephfs_filesystem_name=manilacephfs
+              [database]
+              connection_recycle_time = 540
+              max_pool_size = 5
+              max_overflow = 10
+            networkAttachments:
+            - storage
+            replicas: 1
+            resources: {}
+        memcachedInstance: memcached
+        passwordSelectors:
+          service: ManilaPassword
+        preserveJobs: false
+        rabbitMqClusterName: rabbitmq
+        secret: osp-secret
+        serviceUser: manila
+    memcached:
+      enabled: true
+      templates:
+        memcached:
+          cacheSize: 9932
+          maxConn: 8192
+          replicas: 3
+          resources: {}
+          tls:
+            mtls:
+              authCertSecret: {}
+    neutron:
+      apiOverride:
+        route:
+          metadata:
+            annotations:
+              api.neutron.openstack.org/timeout: 120s
+              haproxy.router.openshift.io/timeout: 120s
+      enabled: true
+      template:
+        apiTimeout: 120
+        corePlugin: ml2
+        customServiceConfig: |
+          [DEFAULT]
+          service_plugins = ovn-router,segments,qos,trunk,tapmirror
+
+          [qos]
+          notification_drivers = message_queue
+
+          [ml2]
+          extension_drivers = port_security,qos
+
+          [ovn]
+          ovn_l3_scheduler = leastloaded
+          enable_distributed_floating_ip = False
+
+          [service_providers]
+          service_provider = TAAS:OVN:neutron_taas.services.taas.service_drivers.ovn.taas_ovn.TaasOvnDriver:default
+        databaseAccount: neutron
+        databaseInstance: openstack
+        memcachedInstance: memcached
+        ml2MechanismDrivers:
+        - ovn
+        networkAttachments:
+        - internalapi
+        override:
+          service:
+            internal:
+              metadata:
+                annotations:
+                  metallb.universe.tf/address-pool: internalapi
+                  metallb.universe.tf/allow-shared-ip: internalapi
+                  metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+              spec:
+                type: LoadBalancer
+        passwordSelectors:
+          service: NeutronPassword
+        preserveJobs: false
+        rabbitMqClusterName: rabbitmq
+        replicas: 3
+        resources: {}
+        secret: osp-secret
+        serviceUser: neutron
+        tls:
+          api:
+            internal: {}
+            public: {}
+          ovn: {}
+    nova:
+      apiOverride:
+        route:
+          metadata:
+            annotations:
+              api.nova.openstack.org/timeout: 300s
+              haproxy.router.openshift.io/timeout: 300s
+      enabled: true
+      template:
+        apiDatabaseAccount: nova-api
+        apiDatabaseInstance: openstack
+        apiMessageBusInstance: rabbitmq
+        apiServiceTemplate:
+          customServiceConfig: |
+            [DEFAULT]
+            notification_topics=notifications
+            notification_format=versioned
+            notify_on_state_change=vm_and_task_state
+            rpc_response_timeout=180
+            long_rpc_timeout=1800
+            debug=false
+
+            [oslo_messaging_notifications]
+            driver=messagingv2
+
+            [oslo_messaging_rabbit]
+            heartbeat_timeout_threshold=120
+            heartbeat_rate=2
+          override:
+            service:
+              internal:
+                metadata:
+                  annotations:
+                    metallb.universe.tf/address-pool: internalapi
+                    metallb.universe.tf/allow-shared-ip: internalapi
+                    metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+                spec:
+                  type: LoadBalancer
+          replicas: 3
+          resources:
+            limits:
+              cpu: "4"
+              memory: 8Gi
+            requests:
+              cpu: "1"
+              memory: 4Gi
+          tls:
+            api:
+              internal: {}
+              public: {}
+        apiTimeout: 300
+        cellTemplates:
+          cell0:
+            cellDatabaseAccount: nova-cell0
+            cellDatabaseInstance: openstack
+            cellMessageBusInstance: rabbitmq
+            conductorServiceTemplate:
+              customServiceConfig: ""
+              replicas: 1
+              resources: {}
+            dbPurge:
+              archiveAge: 30
+              purgeAge: 90
+              schedule: 0 0 * * *
+            hasAPIAccess: true
+            memcachedInstance: ""
+            metadataServiceTemplate:
+              customServiceConfig: ""
+              enabled: false
+              override: {}
+              replicas: 1
+              resources: {}
+              tls: {}
+            noVNCProxyServiceTemplate:
+              customServiceConfig: ""
+              enabled: false
+              override: {}
+              replicas: 1
+              resources: {}
+              tls:
+                service: {}
+                vencrypt: {}
+          cell1:
+            cellDatabaseAccount: nova-cell1
+            cellDatabaseInstance: openstack-cell1
+            cellMessageBusInstance: rabbitmq-cell1
+            conductorServiceTemplate:
+              customServiceConfig: |-
+                [DEFAULT]
+                notification_topics=notifications
+                notification_format=versioned
+                [oslo_messaging_notifications]
+                driver=messagingv2
+                [libvirt]
+                images_type = rbd
+                images_rbd_pool = vms
+                images_rbd_ceph_conf = /etc/ceph/ceph.conf
+                rbd_user = openstack
+                rbd_secret_uuid = 6ac59560-987c-11f0-942b-5000e6492e34
+                inject_password = false
+                disk_cachemodes = network=writeback
+                [workarounds]
+                enable_live_resize_with_qmp = true
+                disable_libvirt_guest_config_compare = true
+              replicas: 1
+              resources: {}
+            dbPurge:
+              archiveAge: 30
+              purgeAge: 90
+              schedule: 0 0 * * *
+            hasAPIAccess: true
+            memcachedInstance: ""
+            metadataServiceTemplate:
+              customServiceConfig: ""
+              enabled: false
+              override: {}
+              replicas: 1
+              resources: {}
+              tls: {}
+            noVNCProxyServiceTemplate:
+              customServiceConfig: ""
+              enabled: true
+              networkAttachments:
+              - internalapi
+              - ctlplane
+              override: {}
+              replicas: 1
+              resources: {}
+              tls:
+                service: {}
+                vencrypt: {}
+            novaComputeTemplates:
+              compute-ironic:
+                computeDriver: ironic.IronicDriver
+                customServiceConfig: ""
+                replicas: 1
+                resources: {}
+        keystoneInstance: keystone
+        memcachedInstance: memcached
+        metadataServiceTemplate:
+          customServiceConfig: ""
+          enabled: true
+          override:
+            service:
+              metadata:
+                annotations:
+                  metallb.universe.tf/address-pool: internalapi
+                  metallb.universe.tf/allow-shared-ip: internalapi
+                  metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+              spec:
+                type: LoadBalancer
+          replicas: 3
+          resources: {}
+          tls: {}
+        passwordSelectors:
+          metadataSecret: MetadataSecret
+          prefixMetadataCellsSecret: MetadataCellsSecret
+          service: NovaPassword
+        preserveJobs: false
+        schedulerServiceTemplate:
+          customServiceConfig: ""
+          replicas: 3
+          resources: {}
+        secret: osp-secret
+        serviceUser: nova
+    octavia:
+      apiOverride: {}
+      enabled: false
+    openstackclient:
+      template:
+        openStackConfigMap: openstack-config
+        openStackConfigSecret: openstack-config-secret
+    ovn:
+      enabled: true
+      template:
+        ovnController:
+          external-ids:
+            availability-zones: []
+            enable-chassis-as-gateway: false
+            ovn-bridge: br-int
+            ovn-encap-tos: "0"
+            ovn-encap-type: geneve
+            system-id: random
+          metricsEnabled: true
+          metricsTLS: {}
+          networkAttachment: ""
+          nicMappings:
+            datacentre: tenant
+          nodeSelector:
+            node-role.kubernetes.io/worker: ""
+          resources: {}
+          tls: {}
+        ovnDBCluster:
+          ovndbcluster-nb:
+            dbType: NB
+            electionTimer: 10000
+            inactivityProbe: 60000
+            logLevel: info
+            metricsEnabled: true
+            metricsTLS: {}
+            networkAttachment: internalapi
+            override: {}
+            probeIntervalToActive: 60000
+            replicas: 3
+            resources: {}
+            storageRequest: 10G
+            tls: {}
+          ovndbcluster-sb:
+            dbType: SB
+            electionTimer: 10000
+            inactivityProbe: 60000
+            logLevel: info
+            metricsEnabled: true
+            metricsTLS: {}
+            networkAttachment: internalapi
+            override: {}
+            probeIntervalToActive: 60000
+            replicas: 1
+            resources: {}
+            storageRequest: 10G
+            tls: {}
+        ovnNorthd:
+          logLevel: info
+          metricsEnabled: true
+          metricsTLS: {}
+          nThreads: 1
+          replicas: 1
+          resources: {}
+          tls: {}
+    placement:
+      apiOverride:
+        route:
+          metadata:
+            annotations:
+              api.placement.openstack.org/timeout: 60s
+              haproxy.router.openshift.io/timeout: 60s
+      enabled: true
+      template:
+        apiTimeout: 60
+        customServiceConfig: ""
+        databaseAccount: placement
+        databaseInstance: openstack
+        override:
+          service:
+            internal:
+              metadata:
+                annotations:
+                  metallb.universe.tf/address-pool: internalapi
+                  metallb.universe.tf/allow-shared-ip: internalapi
+                  metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+              spec:
+                type: LoadBalancer
+        passwordSelectors:
+          service: PlacementPassword
+        preserveJobs: false
+        replicas: 3
+        resources: {}
+        secret: osp-secret
+        serviceUser: placement
+        tls:
+          api:
+            internal: {}
+            public: {}
+    rabbitmq:
+      enabled: true
+      templates:
+        rabbitmq:
+          delayStartSeconds: 30
+          override:
+            service:
+              metadata:
+                annotations:
+                  metallb.universe.tf/address-pool: internalapi
+                  metallb.universe.tf/loadBalancerIPs: 10.1.4.85
+              spec:
+                type: LoadBalancer
+          persistence:
+            storage: 10Gi
+          queueType: Mirrored
+          rabbitmq:
+            additionalConfig: |
+              vm_memory_high_watermark.relative = 0.6
+              disk_free_limit.absolute = 2GB
+              consumer_timeout = 1800000
+          replicas: 3
+          resources:
+            limits:
+              cpu: "4"
+              memory: 4Gi
+            requests:
+              cpu: "2"
+              memory: 3Gi
+          secretBackend:
+            externalSecret:
+              name: ""
+          service:
+            type: ClusterIP
+          terminationGracePeriodSeconds: 604800
+          tls: {}
+        rabbitmq-cell1:
+          delayStartSeconds: 30
+          override:
+            service:
+              metadata:
+                annotations:
+                  metallb.universe.tf/address-pool: internalapi
+                  metallb.universe.tf/loadBalancerIPs: 10.1.4.86
+              spec:
+                type: LoadBalancer
+          persistence:
+            storage: 10Gi
+          queueType: Mirrored
+          rabbitmq:
+            additionalConfig: |
+              vm_memory_high_watermark.relative = 0.6
+              disk_free_limit.absolute = 2GB
+              consumer_timeout = 1800000
+          replicas: 3
+          resources:
+            limits:
+              cpu: "4"
+              memory: 4Gi
+            requests:
+              cpu: "2"
+              memory: 3Gi
+          secretBackend:
+            externalSecret:
+              name: ""
+          service:
+            type: ClusterIP
+          terminationGracePeriodSeconds: 604800
+          tls: {}
+    redis:
+      enabled: false
+      templates:
+        redis:
+          replicas: 1
+          resources: {}
+          sentinelResources: {}
+          tls: {}
+    secret: osp-secret
+    storageClass: ceph-block
+    swift:
+      enabled: true
+      proxyOverride:
+        route: {}
+      template:
+        memcachedInstance: memcached
+        ringConfigMaps:
+        - swift-ring-files
+        storageClass: ""
+        swiftProxy:
+          apiTimeout: 60
+          ceilometerEnabled: false
+          encryptionEnabled: false
+          memcachedInstance: memcached
+          networkAttachments:
+          - storage
+          override:
+            service:
+              internal:
+                metadata:
+                  annotations:
+                    metallb.universe.tf/address-pool: internalapi
+                    metallb.universe.tf/allow-shared-ip: internalapi
+                    metallb.universe.tf/loadBalancerIPs: 10.1.4.80
+                spec:
+                  type: LoadBalancer
+          passwordSelectors:
+            service: SwiftPassword
+          rabbitMqClusterName: rabbitmq
+          replicas: 1
+          ringConfigMaps:
+          - swift-ring-files
+          secret: osp-secret
+          serviceUser: swift
+          tls:
+            api:
+              internal: {}
+              public: {}
+        swiftRing:
+          enabled: true
+          minPartHours: 1
+          partPower: 10
+          ringConfigMaps:
+          - swift-ring-files
+          ringReplicas: 1
+          tls: {}
+        swiftStorage:
+          containerSharderEnabled: false
+          memcachedInstance: memcached
+          networkAttachments:
+          - storage
+          replicas: 1
+          ringConfigMaps:
+          - swift-ring-files
+          storageClass: ceph-block
+          storageRequest: 10Gi
+    telemetry:
+      alertmanagerOverride: {}
+      aodhApiOverride:
+        route:
+          metadata:
+            annotations:
+              api.aodh.openstack.org/timeout: 60s
+              haproxy.router.openshift.io/timeout: 60s
+      enabled: true
+      prometheusOverride: {}
+      template:
+        autoscaling:
+          aodh:
+            apiTimeout: 60
+            customServiceConfig: '# add your customization here'
+            databaseAccount: aodh
+            databaseInstance: openstack
+            memcachedInstance: memcached
+            override: {}
+            passwordSelector:
+              aodhService: AodhPassword
+              ceilometerService: CeilometerPassword
+            preserveJobs: false
+            rabbitMqClusterName: rabbitmq
+            secret: osp-secret
+            serviceUser: aodh
+            tls:
+              api:
+                internal: {}
+                public: {}
+          enabled: false
+          heatInstance: heat
+        ceilometer:
+          apiTimeout: 60
+          customServiceConfig: |
+            [DEFAULT]
+            transport_url=rabbit://default_user_QqNdERPCaQzXgGQTpyA:pGp4fdiqcpC8Kdnvgatoz6KPP5fJabbf@10.1.4.85:5671/?ssl=1
+            [oslo_messaging_rabbit]
+            ssl=true
+            ssl_ca_file=/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+            ssl_version=tlsv1_2
+            [notification]
+            topics=notifications,versioned_notifications
+            [DEFAULT]
+            debug=False
+
+            [dispatcher_gnocchi]
+            filter_project=service
+            archive_policy=manageiq
+
+            [service_credentials]
+            auth_type=password
+            auth_url=https://keystone-internal.openstack.svc.cluster.local:5000/v3
+            username=ceilometer
+            project_name=service
+            project_domain_name=Default
+            user_domain_name=Default
+            interface=internal
+          defaultConfigOverwrite:
+            gnocchi_resources.yaml: "---\nresources:\n  - resource_type: instance\n
+              \   metrics:\n      - 'cpu'\n      - 'memory.usage'\n    attributes:\n
+              \     host: resource_metadata.host\n      image_ref: resource_metadata.image_ref\n
+              \     flavor_id: resource_metadata.flavor_id\n      flavor_name: resource_metadata.flavor.name\n
+              \     display_name: resource_metadata.display_name\n  \n  - resource_type:
+              instance_network_interface\n    metrics:\n      - 'network.incoming.bytes'\n
+              \     - 'network.outgoing.bytes'\n      - 'network.incoming.packets'\n
+              \     - 'network.outgoing.packets'\n    attributes:\n      name: resource_metadata.vnic_name\n
+              \     instance_id: resource_metadata.instance_id\n"
+            pipeline.yaml: "---\nsources:\n  - name: meter_source\n    meters:\n      -
+              \"*\"\n    sinks:\n      - gnocchi_sink\n      - tcp_sink\n\nsinks:\n
+              \ - name: gnocchi_sink\n    publishers:\n      - gnocchi://?archive_policy=manageiq&filter_project=service\n
+              \ \n  - name: tcp_sink\n    publishers:\n      - tcp://127.0.0.1:3060\n"
+          enabled: true
+          ksmEnabled: true
+          ksmTls: {}
+          mysqldExporterDatabaseAccountPrefix: mysqld-exporter
+          mysqldExporterTLS: {}
+          passwordSelector:
+            aodhService: AodhPassword
+            ceilometerService: CeilometerPassword
+          rabbitMqClusterName: rabbitmq
+          secret: osp-secret
+          serviceUser: ceilometer
+          tls: {}
+        logging:
+          annotations:
+            metallb.universe.tf/address-pool: internalapi
+            metallb.universe.tf/allow-shared-ip: internalapi
+            metallb.universe.tf/loadBalancerIPs: 172.17.0.80
+          cloNamespace: openshift-logging
+          enabled: false
+          port: 10514
+          rsyslogQueueSize: 10000
+          rsyslogQueueType: linkedList
+          rsyslogRetries: 100
+          targetPort: 10514
+        metricStorage:
+          dashboardsEnabled: true
+          dataplaneNetwork: ctlplane
+          enabled: true
+          monitoringStack:
+            alertingEnabled: true
+            scrapeInterval: 60s
+            storage:
+              persistent:
+                pvcStorageRequest: 20G
+                pvcStorageSelector: {}
+              retention: 30d
+              strategy: persistent
+          networkAttachments:
+          - ctlplane
+          prometheusTls: {}
+    tls:
+      ingress:
+        ca:
+          customIssuer: digidefence-wildcard-issuer
+          duration: 87600h0m0s
+        cert:
+          duration: 43800h0m0s
+        enabled: true
+      podLevel:
+        enabled: true
+        internal:
+          ca:
+            duration: 87600h0m0s
+          cert:
+            duration: 43800h0m0s
+        libvirt:
+          ca:
+            duration: 87600h0m0s
+          cert:
+            duration: 43800h0m0s
+        ovn:
+          ca:
+            duration: 87600h0m0s
+          cert:
+            duration: 43800h0m0s
+    watcher:
+      apiOverride: {}
+      enabled: false
+  status:
+    conditions:
+    - lastTransitionTime: "2026-04-21T00:39:49Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-04-09T10:03:05Z"
+      message: OpenStackControlPlane Barbican completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneBarbicanReady
+    - lastTransitionTime: "2026-03-18T16:37:28Z"
+      message: OpenStackControlPlane CAs completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneCAReadyCondition
+    - lastTransitionTime: "2026-04-09T10:11:55Z"
+      message: OpenStackControlPlane Cinder completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneCinderReady
+    - lastTransitionTime: "2026-04-09T10:03:04Z"
+      message: OpenStackControlPlane Client completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneClientReady
+    - lastTransitionTime: "2026-04-16T16:44:24Z"
+      message: OpenStackControlPlane DNS completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneDNSReadyCondition
+    - lastTransitionTime: "2026-04-09T10:03:05Z"
+      message: OpenStackControlPlane barbican service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeBarbicanReady
+    - lastTransitionTime: "2026-04-09T10:03:03Z"
+      message: OpenStackControlPlane cinder service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeCinderReady
+    - lastTransitionTime: "2026-04-09T10:03:03Z"
+      message: OpenStackControlPlane glance service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeGlanceReady
+    - lastTransitionTime: "2026-04-09T10:03:03Z"
+      message: OpenStackControlPlane heat service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeHeatReady
+    - lastTransitionTime: "2026-04-09T10:03:05Z"
+      message: OpenStackControlPlane horizon service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeHorizonReady
+    - lastTransitionTime: "2026-04-09T10:03:04Z"
+      message: OpenStackControlPlane ironic service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeIronicReady
+    - lastTransitionTime: "2026-04-09T10:03:03Z"
+      message: OpenStackControlPlane keystone service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeKeystoneAPIReady
+    - lastTransitionTime: "2026-04-09T10:03:04Z"
+      message: OpenStackControlPlane manila service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeManilaReady
+    - lastTransitionTime: "2026-04-09T10:03:03Z"
+      message: OpenStackControlPlane neutron service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeNeutronReady
+    - lastTransitionTime: "2026-04-09T10:03:03Z"
+      message: OpenStackControlPlane nova service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeNovaReady
+    - lastTransitionTime: "2026-04-09T10:03:03Z"
+      message: OpenStackControlPlane placement service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposePlacementAPIReady
+    - lastTransitionTime: "2026-04-09T10:03:05Z"
+      message: OpenStackControlPlane swift service exposed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneExposeSwiftReady
+    - lastTransitionTime: "2026-04-09T10:11:55Z"
+      message: OpenStackControlPlane Glance completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneGlanceReady
+    - lastTransitionTime: "2026-04-09T10:12:00Z"
+      message: OpenStackControlPlane Heat completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneHeatReady
+    - lastTransitionTime: "2026-04-09T10:11:56Z"
+      message: OpenStackControlPlane Horizon completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneHorizonReady
+    - lastTransitionTime: "2026-04-09T10:03:05Z"
+      message: OpenStackControlPlane InstanceHa CM is available
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneInstanceHaCMReadyCondition
+    - lastTransitionTime: "2026-04-09T10:03:04Z"
+      message: OpenStackControlPlane Ironic completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneIronicReady
+    - lastTransitionTime: "2026-04-09T13:59:59Z"
+      message: OpenStackControlPlane KeystoneAPI completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneKeystoneAPIReady
+    - lastTransitionTime: "2026-04-09T10:11:56Z"
+      message: OpenStackControlPlane Manila completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneManilaReady
+    - lastTransitionTime: "2026-04-07T09:58:36Z"
+      message: OpenStackControlPlane MariaDB completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneMariaDBReady
+    - lastTransitionTime: "2026-04-09T10:11:55Z"
+      message: OpenStackControlPlane Memcached completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneMemcachedReady
+    - lastTransitionTime: "2026-04-09T10:11:56Z"
+      message: OpenStackControlPlane Neutron completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneNeutronReady
+    - lastTransitionTime: "2026-04-21T00:39:49Z"
+      message: OpenStackControlPlane Nova completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneNovaReady
+    - lastTransitionTime: "2026-04-09T10:03:03Z"
+      message: OpenStackControlPlane OVN completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneOVNReady
+    - lastTransitionTime: "2025-12-03T07:24:56Z"
+      message: OpenStackControlPlane OpenStackVersion initialized
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneOpenStackVersionInitializationReadyCondition
+    - lastTransitionTime: "2026-04-09T10:03:03Z"
+      message: OpenStackControlPlane PlacementAPI completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlanePlacementAPIReady
+    - lastTransitionTime: "2026-04-07T09:58:36Z"
+      message: OpenStackControlPlane RabbitMQ completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneRabbitMQReady
+    - lastTransitionTime: "2026-04-09T10:12:04Z"
+      message: OpenStackControlPlane Swift completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneSwiftReady
+    - lastTransitionTime: "2026-04-09T10:03:05Z"
+      message: OpenStackControlPlane Telemetry completed
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneTelemetryReady
+    - lastTransitionTime: "2026-04-09T10:03:05Z"
+      message: OpenStackControlPlane Test Operator CM is available
+      reason: Ready
+      status: "True"
+      type: OpenStackControlPlaneTestCMReadyCondition
+    containerImages:
+      aodhAPIImage: quay.io/podified-antelope-centos9/openstack-aodh-api@sha256:ce280cda3e7fb60e34ec167df989993f7664c8db3df8072b0bafc3cb36fe10e7
+      aodhEvaluatorImage: quay.io/podified-antelope-centos9/openstack-aodh-evaluator@sha256:6022dd3e39e36fbf40ab47cec19b1da000673a62985e4dd4198f4e5f82d57f61
+      aodhListenerImage: quay.io/podified-antelope-centos9/openstack-aodh-listener@sha256:f93b23c829e7e7df1c52b6d8f0c11219b5e57852d5329cb24e39845f23594cbe
+      aodhNotifierImage: quay.io/podified-antelope-centos9/openstack-aodh-notifier@sha256:bc58d5ed5498b4e6c042e3a428deab300a3215bf59f960e3b85706a81afef744
+      barbicanAPIImage: quay.io/podified-antelope-centos9/openstack-barbican-api@sha256:a5545b38210937d474c7e1574221717913e9825eb8922bc9eb9d79c8ec45660c
+      barbicanKeystoneListenerImage: quay.io/podified-antelope-centos9/openstack-barbican-keystone-listener@sha256:b9d084f6161d182ba85f507f1b80792bfd294d66bbb4743dc09bb34f88ff4321
+      barbicanWorkerImage: quay.io/podified-antelope-centos9/openstack-barbican-worker@sha256:cd5b957bd9ca544fe59dee70a677e9665035a27f32dfd07f88417f6f0f043b9e
+      ceilometerCentralImage: quay.io/podified-antelope-centos9/openstack-ceilometer-central@sha256:69de886fb90f8f7f4221664bcbcb65b0259756c86f474af8f729e442f02c3c32
+      ceilometerComputeImage: quay.io/podified-antelope-centos9/openstack-ceilometer-compute@sha256:b093fb09d55a69b41049084a7672ac37b92cb2d40425f3494091f2cc7ce77484
+      ceilometerIpmiImage: quay.io/podified-antelope-centos9/openstack-ceilometer-ipmi@sha256:2917b61b031ddb400f2d918090d53b259291dc851fabba4a81ce7f623a0f6056
+      ceilometerMysqldExporterImage: quay.io/prometheus/mysqld-exporter@sha256:7211a617ec657701ca819aa0ba28e1d5750f5bf2c1391b755cc4a48cc360b0fa
+      ceilometerNotificationImage: quay.io/podified-antelope-centos9/openstack-ceilometer-notification@sha256:a80c81d2d8327ff7963f3eea76d46b4dc5ff395fcdc1d75488ac57f76a019f00
+      ceilometerProxyImage: quay.io/sclorg/httpd-24-c9s:latest
+      ceilometerSgcoreImage: quay.io/openstack-k8s-operators/sg-core@sha256:09b5017c95d7697e66b9c64846bc48ef5826a009cba89b956ec54561e5f4a2d1
+      cinderAPIImage: quay.io/podified-antelope-centos9/openstack-cinder-api@sha256:fd4bee778b0d8e060eea266364c7bcd2a1b3ef9894b455f2a8309c4a5601dafe
+      cinderBackupImage: quay.io/podified-antelope-centos9/openstack-cinder-backup@sha256:b291e34778175ed1e9505f7ac2d98fc29566e782ec2a951339adafc5fb5d98c5
+      cinderSchedulerImage: quay.io/podified-antelope-centos9/openstack-cinder-scheduler@sha256:434639a640af057fbc1c97c1fd8d6c933435774e96d3c365162f14c6f5d29e7d
+      cinderVolumeImages:
+        default: quay.io/podified-antelope-centos9/openstack-cinder-volume@sha256:7ea75baae48c83c9856183653b4a1cad25a79ac8aebaebfb91f7be747e8dfd44
+      glanceAPIImage: quay.io/podified-antelope-centos9/openstack-glance-api@sha256:5d90f7f05317b85fb51869530216c83ea4bd625c2511678552cb94bf0e91a6ec
+      heatAPIImage: quay.io/podified-antelope-centos9/openstack-heat-api@sha256:6eb180a853e9c166f23c9cb006405fd728b8eafb1332d375e5df32aa61a465b1
+      heatCfnapiImage: quay.io/podified-antelope-centos9/openstack-heat-api-cfn@sha256:ba8766435dae0b2b6a6e64ebe69152043e2d4f4d7038c948fffcff343ca8c6f4
+      heatEngineImage: quay.io/podified-antelope-centos9/openstack-heat-engine@sha256:0e6e07ac542d3fbb569d73ab996c6eea97c7a091a911a653ab8ef97da08d2d55
+      horizonImage: quay.io/podified-antelope-centos9/openstack-horizon@sha256:7dea7aec32907a806662e26ab8bd4d9cc8eca621227a1bf0532c1a84711347de
+      infraDnsmasqImage: quay.io/podified-antelope-centos9/openstack-neutron-server@sha256:a3d2a44b722e0f40b25f30538120220d5504d4d1a5b7be0ba259cc7e9de9fd06
+      infraMemcachedImage: quay.io/podified-antelope-centos9/openstack-memcached@sha256:a283c554f6dc34b2e5ac73cf42b23bcc9b8355e2eb1ce886deea3ee143282ec2
+      infraRedisImage: quay.io/podified-antelope-centos9/openstack-redis@sha256:ccd260c2163b27e68572d59bbc34ff4260819a4c3ee61a5b150d49a5fb5da39d
+      ironicAPIImage: quay.io/podified-antelope-centos9/openstack-ironic-api@sha256:762ef6514534e5da3179534541bacbdfcda4fadbff67dfe2688dd61a70d439d0
+      ironicConductorImage: quay.io/podified-antelope-centos9/openstack-ironic-conductor@sha256:179405495e63ae6f98ab84ac13412112314faa0500c4c4dd14393e1d034ba63c
+      ironicInspectorImage: quay.io/podified-antelope-centos9/openstack-ironic-inspector@sha256:936481db0f3c9e6895a0d240ba10c9cfda6505116a4f742297df69a30405b414
+      ironicNeutronAgentImage: quay.io/podified-antelope-centos9/openstack-ironic-neutron-agent@sha256:b8b6c7c29f62353d418c6574608c59391a88a191c21c442bcafc62ae535f3f42
+      ironicPxeImage: quay.io/podified-antelope-centos9/openstack-ironic-pxe@sha256:4a2bbf1b65bf6c9f6f84b7fe5afac0a4d35180da46fff79e6552d359a5733f98
+      ironicPythonAgentImage: quay.io/podified-antelope-centos9/ironic-python-agent@sha256:c6b264f8bfa18b46eb2ad930a11ebecea872c124aee98e834e4fa9f220ac6c4b
+      keystoneAPIImage: quay.io/podified-antelope-centos9/openstack-keystone@sha256:058a925baf3507ce3d8b6dbc35f3cfba3d317391de7ce1e865b1326593aefebd
+      ksmImage: registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:db384bf43222b066c378e77027a675d4cd9911107adba46c2922b3a55e10d6fb
+      manilaAPIImage: quay.io/podified-antelope-centos9/openstack-manila-api@sha256:00184e954f059691ade34543515a2643a542b3546f41626c973bedc37fe6d8a0
+      manilaSchedulerImage: quay.io/podified-antelope-centos9/openstack-manila-scheduler@sha256:01ebecbc0864357fd77cf7cd642a0ae8155a7819bd62f0e58fb132b31f78c5a6
+      manilaShareImages:
+        default: quay.io/podified-antelope-centos9/openstack-manila-share@sha256:7c688a1973fbdc029ecd08d5210a14e4e1bd623c4306cff42896b3917eea7271
+      mariadbImage: quay.io/podified-antelope-centos9/openstack-mariadb@sha256:241b09942dbc0c49799d15cf32e1adc816d5b9a4750d83465cc1750065d5fbc7
+      neutronAPIImage: harbor.apps.kubernetes-okd.digidefence.ktu.edu/openstack/neutron-server-taas:latest
+      novaAPIImage: quay.io/podified-antelope-centos9/openstack-nova-api@sha256:87a0c56a1569f620159677ac98bba995cdaad64eede481949136edb4716442d1
+      novaComputeImage: quay.io/podified-antelope-centos9/openstack-nova-compute@sha256:7b24be0c746bfc1e15ce6bd3db86b04e3e6cb11867883567d43f46867efba70b
+      novaConductorImage: quay.io/podified-antelope-centos9/openstack-nova-conductor@sha256:1b449538794e38d573b807cd449199fe61a994ff676567c21d5b19fa735f9712
+      novaNovncImage: quay.io/podified-antelope-centos9/openstack-nova-novncproxy@sha256:b653838a32c2d66c59ab6d0ed2a559651c4a0269da67872f6b07aea435efd26a
+      novaSchedulerImage: quay.io/podified-antelope-centos9/openstack-nova-scheduler@sha256:e205ece2556dee5ebcf6fdc21af9a122e49f8df3525e19c427699199fd622f78
+      openstackClientImage: quay.io/podified-antelope-centos9/openstack-openstackclient@sha256:19552af589c17d8f6d6dccada7c69fe11bae176d78858fb58f7bd5ac030a174a
+      openstackNetworkExporterImage: quay.io/openstack-k8s-operators/openstack-network-exporter@sha256:ecd56e6733c475f2d441344fd98f288c3eac0261ba113695fec7520a954ccbc7
+      ovnControllerImage: quay.io/podified-antelope-centos9/openstack-ovn-controller@sha256:8ead2641d0d1d664170eb44c4cbaa12ba26508e2c567282f265ed4dea1abb5df
+      ovnControllerOvsImage: quay.io/podified-antelope-centos9/openstack-ovn-base@sha256:f23f3329089ab5687b9c537fd2c799d3bc907c61a91faa49cdfdee4db2149b82
+      ovnNbDbclusterImage: quay.io/podified-antelope-centos9/openstack-ovn-nb-db-server@sha256:5492dcf1e98ed92e43bad91e415f912e92bde99903e909b3c54adca1435ccb0e
+      ovnNorthdImage: quay.io/podified-antelope-centos9/openstack-ovn-northd@sha256:7a8a73973ecefdf9144b83d9ced3455690bf7a83eb8065155e87ca3e68a6b7a9
+      ovnSbDbclusterImage: quay.io/podified-antelope-centos9/openstack-ovn-sb-db-server@sha256:032fafb4e043809f4360c7be6cdd0573136b2bb99ba46e91016ae2204c381117
+      placementAPIImage: quay.io/podified-antelope-centos9/openstack-placement-api@sha256:36767bb23471d93186a55584dd82e0cbd7c3bbca47de43dc5cdd7e980ea2b88b
+      rabbitmqImage: quay.io/podified-antelope-centos9/openstack-rabbitmq@sha256:f301020c306580cb0e498aa86baecb4badb9375fc1eb2f4595c32b92907485bb
+      swiftAccountImage: quay.io/podified-antelope-centos9/openstack-swift-account@sha256:ed22cf5e857d527dd825a14eb1d2a5184d95ad24f985ecf6ad6e42ed07e449ff
+      swiftContainerImage: quay.io/podified-antelope-centos9/openstack-swift-container@sha256:2cf26e4e2679f50b977bdfa082c5e322d565ca6bfb224f8a019f32158895d874
+      swiftObjectImage: quay.io/podified-antelope-centos9/openstack-swift-object@sha256:2f6d9bebe4f8c98b3059e8a5e771a775f587ffcbe8da47b4b78672f6ad7184c5
+      swiftProxyImage: quay.io/podified-antelope-centos9/openstack-swift-proxy-server@sha256:ab6056a047d903856a80461a71c223b894a087d57e55fb30b4dea341c72e3e4e
+    deployedVersion: 0.4.0-1762255311
+    observedGeneration: 168
+    tls:
+      caBundleSecretName: combined-ca-bundle
+      caList:
+      - expires: "2026-10-08T13:20:27Z"
+        name: digidefence-wildcard-issuer
+      - expires: "2035-11-21T06:21:54Z"
+        name: rootca-internal
+      - expires: "2035-11-21T06:21:55Z"
+        name: rootca-libvirt
+      - expires: "2035-11-21T06:21:55Z"
+        name: rootca-ovn
+kind: List
+metadata:
+  resourceVersion: ""

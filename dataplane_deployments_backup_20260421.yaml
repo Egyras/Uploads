@@ -1,0 +1,1382 @@
+apiVersion: v1
+items:
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"apply-nova-extra-config-01122135","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["nova"]}}
+    creationTimestamp: "2026-01-12T19:35:06Z"
+    generation: 1
+    name: apply-nova-extra-config-01122135
+    namespace: openstack
+    resourceVersion: "792756824"
+    uid: 08dcb39e-2864-4e92-98df-57897b989fc8
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - nova
+  status:
+    ansibleEEHashes:
+      nova-apply-nova-extra-config-01122135-openstack-data-plane: nd4h68h85h64h4h8fh569h7bh67bhf7h589h579h5ffh564h5f7h658hc5h7h5c9h67ch566h545h688h586h648h677h54h559h697h5b6h68bh596q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-12T19:39:41Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-12T19:39:41Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-12T19:35:06Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      nova-extra-config: n9dh58h546hdfh655h5c6hffhcbh64fhf8h5c5h546h98h585h598h5bfh58ch5bfh55h54dh67bh674h7ch556hb5hc4hbdh665h5dbh595h656h66q
+    containerImages:
+      EdpmIscsidImage: quay.io/podified-antelope-centos9/openstack-iscsid@sha256:fd9698014e049f37cf1daeae317164a14d7e3603b2b7eeba90257bd854ff589a
+      NovaComputeImage: quay.io/podified-antelope-centos9/openstack-nova-compute@sha256:7b24be0c746bfc1e15ce6bd3db86b04e3e6cb11867883567d43f46867efba70b
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-12T19:39:41Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-12T19:39:41Z"
+        message: Deployment ready for nova service
+        reason: Ready
+        status: "True"
+        type: ServiceNovaDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: nddh59dh76h57dh59bhfbhc8h5c9h5bbh6hcfh5dch679h75h567h5bdh676h586h685h7ch65ch4h564h696hb8h64ch544h5fch676h669h8ch66bq
+    observedGeneration: 1
+    secretHashes:
+      nova-cell1-compute-config: nfbh6dh5b7h655h695h5dbh686h78h54fh666h565h59ch8bh578h669h67bh654h59bh58h595h54fh574h67bh589h94h58dh59fh668h657h5d4h98hf7q
+      nova-migration-ssh-key: n5d8h8ch59chc8h58fh5f5hcbh654h58fh5c8h5b4h5cbhcfh676h659h56dh58fh5dfh547h5dbh674h8fh587h675h69hf4h55ch5c5hbdh5ffh5b5hbq
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"cpunode-13-cpu-pinning-final","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["nova"]}}
+    creationTimestamp: "2026-01-23T07:10:25Z"
+    generation: 1
+    name: cpunode-13-cpu-pinning-final
+    namespace: openstack
+    resourceVersion: "811328060"
+    uid: 2e900c79-f998-4f38-a71a-cbf9223256cf
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - nova
+  status:
+    ansibleEEHashes:
+      nova-cpunode-13-cpu-pinning-final-openstack-data-plane: n698h66h66dh98h545h5d4h57ch64h75h56dhc9hffh76hd9h598hfdh68fh99h67bh77h5bch6bh655h588h8ch5b8h57dhc9h66fhddh57ch68cq
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-23T07:15:05Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-23T07:15:05Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-23T07:10:25Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      nova-extra-config: n9dh58h546hdfh655h5c6hffhcbh64fhf8h5c5h546h98h585h598h5bfh58ch5bfh55h54dh67bh674h7ch556hb5hc4hbdh665h5dbh595h656h66q
+    containerImages:
+      EdpmIscsidImage: quay.io/podified-antelope-centos9/openstack-iscsid@sha256:fd9698014e049f37cf1daeae317164a14d7e3603b2b7eeba90257bd854ff589a
+      NovaComputeImage: quay.io/podified-antelope-centos9/openstack-nova-compute@sha256:7b24be0c746bfc1e15ce6bd3db86b04e3e6cb11867883567d43f46867efba70b
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-23T07:15:05Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-23T07:15:05Z"
+        message: Deployment ready for nova service
+        reason: Ready
+        status: "True"
+        type: ServiceNovaDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n64ch55h6bh559h67h55bh599h677h9fh9h77hddh96h67ch8dh9fh7ch56fh576h59chc5h5b4h86h96h96hc5h5ch65bh665h66bh55h99q
+    observedGeneration: 1
+    secretHashes:
+      nova-cell1-compute-config: nfbh6dh5b7h655h695h5dbh686h78h54fh666h565h59ch8bh578h669h67bh654h59bh58h595h54fh574h67bh589h94h58dh59fh668h657h5d4h98hf7q
+      nova-migration-ssh-key: n5d8h8ch59chc8h58fh5f5hcbh654h58fh5c8h5b4h5cbhcfh676h659h56dh58fh5dfh547h5dbh674h8fh587h675h69hf4h55ch5c5hbdh5ffh5b5hbq
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"data-plane-deploy","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"]}}
+    creationTimestamp: "2025-12-30T12:29:56Z"
+    generation: 1
+    name: data-plane-deploy
+    namespace: openstack
+    resourceVersion: "757784929"
+    uid: 5608543a-b848-4cfe-bfb8-569a0b340485
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+  status:
+    ansibleEEHashes:
+      bootstrap-data-plane-deploy-openstack-data-plane: n7ch97hdbh576h8fh55bh56fh64dh547h5ddhbbh6dh645h645h645h98h67bh5f4hcbh545h548h67fh58fh66bh5c9h656hc4hf9h5cdh68ch678h86q
+      ceph-client-data-plane-deploy-openstack-data-plane: n5d7h66bh75h59bh597h7ch667hcch679h5ffh59ch5dbh587hc5h559h88h5b4h5f6h654h559h5f5h8ch547h8bh75h57dh594h59dh57bh78h597h665q
+      configure-network-data-plane-deploy-openstack-data-plane: nbch694h585h59dh5f9h65fh56fh67fh5f5h87hb6h5c6h87h6ch666h6ch5cfh658h5fdh554hbh7ch57dhb9hc8h58ch589h67ch5ffhffhd6h698q
+      configure-os-data-plane-deploy-openstack-data-plane: n587h58fh65h646h64fhcch588h685hb9h68dhdch58dh59fh57dh549hc8h94h5h76h56dhbbh65chc4h665h565h64dhc4h5f8h688h565h599hdcq
+      install-certs-data-plane-deploy-openstack-data-plane: n5d8h545h667h64dh687h9dh8hbbh677h57dh9h5d7h8bh76h5f9h8h685h59fh54dh65h574h557h54fh576h98h697hc7h67bh58fh5fchd5h55fq
+      install-os-data-plane-deploy-openstack-data-plane: n587h655h7fh9h5cch54bh66bhdbh55h89h5b6h5h64dh66fh59h5chb8hcbh5ch677h556h84hc8h5dbh577h5b9h5fdh56ch8ch5b9h557h57dq
+      libvirt-data-plane-deploy-openstack-data-plane: n5c9h5b5hf8h5dbhb5h54h55dh9h646h5cch668h548h699h6ch599h8hf8h98h5d5h9ch5cch65h586h5f8h97hbh5bfh64ch56ch65ch9ch55fq
+      neutron-metadata-data-plane-deploy-openstack-data-plane: n578hd9h5cch656hf9h58ch67h64bh87h58h5bfh5ffh589h57dh59fh598h9dh59bh65ch5d6h647h95h66bh57dh656h5c7h68dh54ch95h59dh9bh64dq
+      nova-data-plane-deploy-openstack-data-plane: n55ch55bh585h556hc7h69h658h85h84h57ch5bch64h7chcchb8h687h5f9hc4h57ch586h55ch65bh5f8h59fh55h599h9dh59ch65fhb9h557h658q
+      ovn-data-plane-deploy-openstack-data-plane: n674h5d9hcbh589h5bh55chf5h568h85h55ch68fh598h54fh667h8hd5h5dhc6h67bh559hd5hbbh7dh59ch67h5f8h5cbhc7h67bh554hbh5b4q
+      reboot-os-data-plane-deploy-openstack-data-plane: n656h5c4hcbh95h5d7h565h5f8h59hcchd6h5cchch5b8h98h58dhddh67fh558h644h559hb9hcbh5fbh679hcdhdchc5hbhbch74hdch5q
+      run-os-data-plane-deploy-openstack-data-plane: n5fh66fh699hc4hc4h87h54dh689h5bfh677h5f8h576h696h77h4hf5hc4h5d6h568h5f6hc7hdfh584h599h5dbh598h65fh6hb7h578h5b4h656q
+      ssh-known-hosts-data-plane-deploy: ncdh88hf6h4h594h665h6fh54ch58fh699h5f4h5cch66ch6ch57h696h98h5bh569h5c4h6ch55bh7bh68h7bh64ch67fh57chch56dh687h546q
+      telemetry-data-plane-deploy-openstack-data-plane: n565h66dh589hf8h58fhf4hd9hc6h88h579h5f7h58fh5fdh5cbh685h97hd9h59dh64h64hfdh566h5c4h5f8h95h54dh565h55fh5ddhc9h5ddh5fcq
+      validate-network-data-plane-deploy-openstack-data-plane: n57fh5bfh58h55ch55fh649h698hb6h694hddhf9h675h699h58bh58fh668h64fh544h5dfh644h549h5c7h5h5fch576h665h55ch59dh558h5f8h699h68cq
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2025-12-30T13:01:10Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2025-12-30T13:01:09Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2025-12-30T12:29:56Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      ovncontroller-config: n57fh545h546h555h678h8bh574h5d7h65fh7ch559h594h66h598h9ch5d6h64dh5d7h668h7ch64fh5d6h59bh5d4h66fhb4h658hb4hbbh665h64fh84q
+    containerImages:
+      CeilometerComputeImage: quay.io/podified-antelope-centos9/openstack-ceilometer-compute@sha256:b093fb09d55a69b41049084a7672ac37b92cb2d40425f3494091f2cc7ce77484
+      EdpmIscsidImage: quay.io/podified-antelope-centos9/openstack-iscsid@sha256:fd9698014e049f37cf1daeae317164a14d7e3603b2b7eeba90257bd854ff589a
+      EdpmLogrotateCrondImage: quay.io/podified-antelope-centos9/openstack-cron@sha256:afe39a66f201f6446bf5f2f43459d738b376aa00458958696d4b072aec43943d
+      EdpmNeutronMetadataAgentImage: quay.io/podified-antelope-centos9/openstack-neutron-metadata-agent-ovn@sha256:b626290103a2229243872307a7ec2320e7576a3e73dbbaa9c74433e3340779ca
+      EdpmNodeExporterImage: quay.io/prometheus/node-exporter@sha256:39c642b2b337e38c18e80266fb14383754178202f40103646337722a594d984c
+      NovaComputeImage: quay.io/podified-antelope-centos9/openstack-nova-compute@sha256:7b24be0c746bfc1e15ce6bd3db86b04e3e6cb11867883567d43f46867efba70b
+      OvnControllerImage: quay.io/podified-antelope-centos9/openstack-ovn-controller@sha256:8ead2641d0d1d664170eb44c4cbaa12ba26508e2c567282f265ed4dea1abb5df
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for bootstrap service
+        reason: Ready
+        status: "True"
+        type: ServiceBootstrapDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for ceph-client service
+        reason: Ready
+        status: "True"
+        type: ServiceCephClientDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for configure-network service
+        reason: Ready
+        status: "True"
+        type: ServiceConfigureNetworkDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for configure-os service
+        reason: Ready
+        status: "True"
+        type: ServiceConfigureOsDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for install-certs service
+        reason: Ready
+        status: "True"
+        type: ServiceInstallCertsDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for install-os service
+        reason: Ready
+        status: "True"
+        type: ServiceInstallOsDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for libvirt service
+        reason: Ready
+        status: "True"
+        type: ServiceLibvirtDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for neutron-metadata service
+        reason: Ready
+        status: "True"
+        type: ServiceNeutronMetadataDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for nova service
+        reason: Ready
+        status: "True"
+        type: ServiceNovaDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for ovn service
+        reason: Ready
+        status: "True"
+        type: ServiceOvnDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for reboot-os service
+        reason: Ready
+        status: "True"
+        type: ServiceRebootOsDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for run-os service
+        reason: Ready
+        status: "True"
+        type: ServiceRunOsDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for ssh-known-hosts service
+        reason: Ready
+        status: "True"
+        type: ServiceSshKnownHostsDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for telemetry service
+        reason: Ready
+        status: "True"
+        type: ServiceTelemetryDeploymentReady
+      - lastTransitionTime: "2025-12-30T13:01:09Z"
+        message: Deployment ready for validate-network service
+        reason: Ready
+        status: "True"
+        type: ServiceValidateNetworkDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n5c5h677h5fbhcch699hfchffh5d7h67dh8ch57fh55ch68fh579h5d8h8dh575h655h674h64bhd5h548h649h559h584hc5hc4hbh666h97h686h564q
+    observedGeneration: 1
+    secretHashes:
+      ceilometer-compute-config-data: n5b4h548h667hd5h676h58fh694h59bh5b5h5c8hbh696h58h5fh68h699hb4h56h67dh547h67fh595hb9h669h5dch578h66fh85hcch579h695h657q
+      cert-libvirt-default-cpunode-13: n677h599hb8h65ch5c8hb4h655h584h554h5bh5cfhd8h548h8fh7fh5d7h568h674h7fh677h589h546h69hcbhffh5f4h57ch55bh585h5cch5c5h5f4q
+      cert-libvirt-default-cpunode-14: n55h5cbhc5hd9h694h645h65dhd9hc6h588h5f6h5fbh556h646h68dh79h96h66fh65fh587h7bh56h85h9bhbch646h68ch56fh87h68bh59bh56fq
+      cert-libvirt-default-cpunode-15: n5c4h5bh695h676h87h8h5c9hfch594h87hf9h5bdh59ch644h546h5c5h578hb7h5dh594h5f7hd7h64ch58ch585h8fh67dh686hbh687h5dh556q
+      cert-libvirt-default-cpunode-16: n644h56fh5f5h546h55fh57ch59ch564h5ddh64fh64bh687h57ch55bh575h5dfh58dh5c4h644h568h64h97h77h96h5f9h89hfh7bh676h94hbchbdq
+      cert-libvirt-default-cpunode-17: n588h5b5h5b6h59dh5b4h54ch656h67h566h5fbhdbh589h84hd8h64h58dh68fh588h5f7hddh544hbbh566h5d8h9fh586h547h595h7h67dh58bh694q
+      cert-libvirt-default-edpm-compute-0: n589h7bhdfh58fh559h5f5h78h597hddh5dfh58h578hc4h5fdh646h67bhc7h64ch5dch674h9dh66h565h699h565hc6h599h555h85h585h5chc8q
+      cert-neutron-metadata-default-cpunode-13: n654h65h665h5f7h646h84h575h9fh668h5fdh5fdhb5h584h5d4hfbh54bhc6h79h6h54h89h67ch674h67bhc7h5b9h57bhfdhb6h554h67ch55bq
+      cert-neutron-metadata-default-cpunode-14: n697h5b8h669h65h64fh594h5dh586h55h6bh59hdbhcch667h574h596h66dh5fh67bh5c6h64h554h676h596h656h5dh79h5c4h547h88h55dh66dq
+      cert-neutron-metadata-default-cpunode-15: n7fh5bdh596h7dhc5h554h597h5fh5b6h77h596h7ch7h658h5cdh568h64dh54fh688h64dh664h54h79h575h5bfh69hcdh5fbhf5h5bdh666h576q
+      cert-neutron-metadata-default-cpunode-16: n666hcfh649h687h7chbch5d6h657h56dh78h87h5b5h68dh656h7h6hb6h65h5d8h654h5b6h559h696h678h69h657h85h5bhb9h646h57bhd6q
+      cert-neutron-metadata-default-cpunode-17: n55fh546hcbh5ch676h66fh679h5bdh654h7h5f9h7dh5ch5c8h547h65dhbdh7bh79h685h685h98h648h556h56fh695h57h5fbh9bh579h54bh689q
+      cert-neutron-metadata-default-edpm-compute-0: n5dbh659h54fhb5h65ch59fh5f9h76h5d8h6chd6h9dhd9hcfh5ffh5c5h57ch5b8h94hd7h695hf7h5cdhbbhfhb6h79h7bh56bh7hb9h66bq
+      cert-ovn-default-cpunode-13: n5dch56ch55dhc4h5d7h79hcch545h578h68h686h66h54fh68h685h5d6h66dh5cch58ch54fh64dhd5h577h559h678h5f5hbfhbfh88h5f4hcch99q
+      cert-ovn-default-cpunode-14: n588h558h58dh647h699h68ch658h555hbfh6ch54h69h57h68bh659hd9h5d7h5ch5cdhdh648h667h5c7h55fhc6h99h5b7h659h5fdh658h66h65fq
+      cert-ovn-default-cpunode-15: n565h84h644h54chcbhfbh694h5b8h64bh76hfch87hb6h646hdbhb5h6dh57ch9hb9hf8h65ch55fh546h75hf8h577h5dch545h689h59bh5dfq
+      cert-ovn-default-cpunode-16: nfdhcdh78h5d9hb9h97h78h56fh79hcbh5c4hddhd9hcdh696h8dh694h674h56dh67ch8h674h55h58dh674h5c4h58ch679h5b9h64bh5d6h58fq
+      cert-ovn-default-cpunode-17: n5d8h57bh656h596h7fh588h5d8h7dhbch76h68ch657h5d8h5b9h94hd6h5c7hc4hdfhc7h67h557h565h59fh66chbh555hb6h5ffh599h657h56q
+      cert-ovn-default-edpm-compute-0: n559h67h574hfbh6bh56fh9hd9h65h686h5f6h657h57ch689h5fchb4h84hbfh5ddh5f6h5dh55fh688h59bhf7h5b5h699h5ddh68fh9h649hc6q
+      cert-telemetry-default-cpunode-13: n6fh695h59h5bh647h557h676hffh545h5f6h95h654h87h9hd7h79h95h5fbh54dh8h696h675h558h56fh588h668hc9h89h5c7h566h65ch4q
+      cert-telemetry-default-cpunode-14: n5bh84hdbh584h5b6h5fdh79h545h667h5cfh567h5dch55fh685h66h584h8dh6h64dhfdh69h578h5d4h5dh68ch65ch6dh5bfh55bh658h5fchdbq
+      cert-telemetry-default-cpunode-15: n699h5h596h648h5f7h68bh78h5c7h65fh664hd6h646hf8h54ch5d8h597h64ch5ffh7chb8h98h88h74hc4h686h55dhf9h66bhd8h596h5b8h65q
+      cert-telemetry-default-cpunode-16: n68dh656h695h5b9hd8h95h647h669h68dh655hcch647h649h656h648h77hc9h555h5fh75h648hb9h697h668hbdh56dh647h96h56hdchcdh676q
+      cert-telemetry-default-cpunode-17: n687h556h575hbdh675h66bhd6h5fh5b7h7fh56bhfh658hb5h5d9h567h5bh565h56chfbh78h65chcbh656h669h545h645h696hdfh566h59ch649q
+      cert-telemetry-default-edpm-compute-0: n596h565h66ch5bch578hf8h68fh58fhbh79h5f8h5f7h67fh659h68dh78h558h5b5h9fh5b6hc9h685h547h5f6h54bhdbhf5h68hf7h7bh85hbdq
+      libvirt-secret: n67ch96h5c8h6fh54ch5ch5dfhc4hcch6fhf5h5dh697h9h64fhbch565h547hcch59fhfh5bhc6h77h685h77h68fh674hbh5dfh5b7h568q
+      neutron-ovn-metadata-agent-neutron-config: n8dh56dhcch94hd6h684h5f8h9chb7h58ch66h9bhc4h594h54dh648h8ch9dh56h558hb7h69h5cfh58dh5bbh697h5b4h64dh99h5cbh5d8h56cq
+      nova-cell1-compute-config: nfbh6dh5b7h655h695h5dbh686h78h54fh666h565h59ch8bh578h669h67bh654h59bh58h595h54fh574h67bh589h94h58dh59fh668h657h5d4h98hf7q
+      nova-metadata-neutron-config: n68dh57dhdchdch76h546h555h57fhf4h686h85h558h8h558h74h98h5f8h9bh65fh675hdh64hc4h566h557h5d8h64dh55h668h66dh5c5h55q
+      nova-migration-ssh-key: n5d8h8ch59chc8h58fh5f5hcbh654h58fh5c8h5b4h5cbhcfh676h659h56dh58fh5dfh547h5dbh674h8fh587h675h69hf4h55ch5c5hbdh5ffh5b5hbq
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"deploy-masakari-ha","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["masakari-monitors-ha"]}}
+    creationTimestamp: "2026-01-06T16:04:39Z"
+    generation: 1
+    name: deploy-masakari-ha
+    namespace: openstack
+    resourceVersion: "777131589"
+    uid: f362a872-e353-41f6-8a15-444d13f9a551
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - masakari-monitors-ha
+  status:
+    ansibleEEHashes:
+      masakari-monitors-ha-deploy-masakari-ha-openstack-data-plane: n8fh65ch4h69h656h77h584h98hc4hf8h5d7h678h688h599h5fbh555hd7h5b7h567h567h5b7h77h7bh7bh8h55h56bh64fh5d7h655h544h68bq
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-06T16:06:34Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-06T16:06:34Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-06T16:04:39Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-06T16:06:34Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-06T16:06:34Z"
+        message: Deployment ready for masakari-monitors-ha service
+        reason: Ready
+        status: "True"
+        type: ServiceMasakariMonitorsHaDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n689h64bh588hfch66dh565h67dh557hf6h649h549h686h65fhd7h689hbdh594h5b7h7h76hb8h8h5f7h59bh694h66bh5cbh68hd6h5f8h589h57cq
+    observedGeneration: 1
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"edpm-compute-0-cpu-pinning","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["configure-network","configure-os","install-os","run-os","ovn","neutron-metadata","libvirt","nova"]}}
+    creationTimestamp: "2026-01-23T06:37:18Z"
+    generation: 1
+    name: edpm-compute-0-cpu-pinning
+    namespace: openstack
+    resourceVersion: "811300951"
+    uid: 7a499b3b-8a4e-435d-998e-b37cdef31644
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - configure-network
+    - configure-os
+    - install-os
+    - run-os
+    - ovn
+    - neutron-metadata
+    - libvirt
+    - nova
+  status:
+    ansibleEEHashes:
+      configure-network-edpm-compute-0-cpu-pinning-openstack-data-pla: n699h95hd4h667h579h597h58ch5b7h655h648h575hbch687h9ch675h575h594h5f4h7bh5b6h66bhd8hbbh68dh5cch66ch67dhb7h699hb5hd7h684q
+      configure-os-edpm-compute-0-cpu-pinning-openstack-data-plane: n644hd9h66dh586h8dhfdh687h9fh9h657h67ch54dhb4h564h57dh689h56dh59ch5dfh656h58dh648h67chf9h5fdh5cbh6dh59ch64dhd5h56dh64q
+      install-os-edpm-compute-0-cpu-pinning-openstack-data-plane: ndch5bdh5bh566h58h589h76h66h6h79h5d8h645h5f4h69h69hf7hdh98h5c7h664h545h598h65fh86h99h546h75h57bh66bh5b5h67dh678q
+      libvirt-edpm-compute-0-cpu-pinning-openstack-data-plane: n586h55h66dh58dh5bchb6h6dh688h596hc9h564h66dh676h549h649hb5h685h69h687h656h577hc4hf8h67bh5dh9fhb8hd9h5fdhb4h6dh9bq
+      neutron-metadata-edpm-compute-0-cpu-pinning-openstack-data-plan: n6h5b7h649h85h5c6h577h558h79h68chcch58bh9fh56bhf4h698hfhbbh565h5cch5bfh68fh79h656h96h5fdh677h646hfh54bhf7h9dh66fq
+      nova-edpm-compute-0-cpu-pinning-openstack-data-plane: n5bdh97h66ch7fh5ffh76h65fh99h5dbh65fh694hddh5bch5c5h576h74h65chb9hc8h58ch8fh586h5b8h5ch58dh54ch699h544hdhbhdfhbq
+      ovn-edpm-compute-0-cpu-pinning-openstack-data-plane: n5f9h566hf5h57dhc6h674hcbhf8h9bhbbh66ch545h558hch567h5d9h685h5d9h694h664h5f5hcch6h698h5bbhcfh66bh5d6h98h5ddh6bh79q
+      run-os-edpm-compute-0-cpu-pinning-openstack-data-plane: n95h547h558h5c7h5dbh585h648h55dh68ch54h66dh546h7fh5b6hcbh96h68ch55h6dh5bbh86h5d5h64bh565h55dhb5h76hf4h566h5c6h57dh668q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-23T06:52:49Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-23T06:52:49Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-23T06:37:19Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      nova-extra-config: n9dh58h546hdfh655h5c6hffhcbh64fhf8h5c5h546h98h585h598h5bfh58ch5bfh55h54dh67bh674h7ch556hb5hc4hbdh665h5dbh595h656h66q
+      ovncontroller-config: n57fh545h546h555h678h8bh574h5d7h65fh7ch559h594h66h598h9ch5d6h64dh5d7h668h7ch64fh5d6h59bh5d4h66fhb4h658hb4hbbh665h64fh84q
+    containerImages:
+      EdpmIscsidImage: quay.io/podified-antelope-centos9/openstack-iscsid@sha256:fd9698014e049f37cf1daeae317164a14d7e3603b2b7eeba90257bd854ff589a
+      EdpmLogrotateCrondImage: quay.io/podified-antelope-centos9/openstack-cron@sha256:afe39a66f201f6446bf5f2f43459d738b376aa00458958696d4b072aec43943d
+      EdpmNeutronMetadataAgentImage: quay.io/podified-antelope-centos9/openstack-neutron-metadata-agent-ovn@sha256:b626290103a2229243872307a7ec2320e7576a3e73dbbaa9c74433e3340779ca
+      NovaComputeImage: quay.io/podified-antelope-centos9/openstack-nova-compute@sha256:7b24be0c746bfc1e15ce6bd3db86b04e3e6cb11867883567d43f46867efba70b
+      OvnControllerImage: quay.io/podified-antelope-centos9/openstack-ovn-controller@sha256:8ead2641d0d1d664170eb44c4cbaa12ba26508e2c567282f265ed4dea1abb5df
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-23T06:52:49Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-23T06:52:49Z"
+        message: Deployment ready for configure-network service
+        reason: Ready
+        status: "True"
+        type: ServiceConfigureNetworkDeploymentReady
+      - lastTransitionTime: "2026-01-23T06:52:49Z"
+        message: Deployment ready for configure-os service
+        reason: Ready
+        status: "True"
+        type: ServiceConfigureOsDeploymentReady
+      - lastTransitionTime: "2026-01-23T06:52:49Z"
+        message: Deployment ready for install-os service
+        reason: Ready
+        status: "True"
+        type: ServiceInstallOsDeploymentReady
+      - lastTransitionTime: "2026-01-23T06:52:49Z"
+        message: Deployment ready for libvirt service
+        reason: Ready
+        status: "True"
+        type: ServiceLibvirtDeploymentReady
+      - lastTransitionTime: "2026-01-23T06:52:49Z"
+        message: Deployment ready for neutron-metadata service
+        reason: Ready
+        status: "True"
+        type: ServiceNeutronMetadataDeploymentReady
+      - lastTransitionTime: "2026-01-23T06:52:49Z"
+        message: Deployment ready for nova service
+        reason: Ready
+        status: "True"
+        type: ServiceNovaDeploymentReady
+      - lastTransitionTime: "2026-01-23T06:52:49Z"
+        message: Deployment ready for ovn service
+        reason: Ready
+        status: "True"
+        type: ServiceOvnDeploymentReady
+      - lastTransitionTime: "2026-01-23T06:52:49Z"
+        message: Deployment ready for run-os service
+        reason: Ready
+        status: "True"
+        type: ServiceRunOsDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n64ch55h6bh559h67h55bh599h677h9fh9h77hddh96h67ch8dh9fh7ch56fh576h59chc5h5b4h86h96h96hc5h5ch65bh665h66bh55h99q
+    observedGeneration: 1
+    secretHashes:
+      cert-libvirt-default-cpunode-13: n677h599hb8h65ch5c8hb4h655h584h554h5bh5cfhd8h548h8fh7fh5d7h568h674h7fh677h589h546h69hcbhffh5f4h57ch55bh585h5cch5c5h5f4q
+      cert-libvirt-default-cpunode-14: n55h5cbhc5hd9h694h645h65dhd9hc6h588h5f6h5fbh556h646h68dh79h96h66fh65fh587h7bh56h85h9bhbch646h68ch56fh87h68bh59bh56fq
+      cert-libvirt-default-cpunode-15: n5c4h5bh695h676h87h8h5c9hfch594h87hf9h5bdh59ch644h546h5c5h578hb7h5dh594h5f7hd7h64ch58ch585h8fh67dh686hbh687h5dh556q
+      cert-libvirt-default-cpunode-16: n644h56fh5f5h546h55fh57ch59ch564h5ddh64fh64bh687h57ch55bh575h5dfh58dh5c4h644h568h64h97h77h96h5f9h89hfh7bh676h94hbchbdq
+      cert-libvirt-default-cpunode-17: n588h5b5h5b6h59dh5b4h54ch656h67h566h5fbhdbh589h84hd8h64h58dh68fh588h5f7hddh544hbbh566h5d8h9fh586h547h595h7h67dh58bh694q
+      cert-libvirt-default-edpm-compute-0: n589h7bhdfh58fh559h5f5h78h597hddh5dfh58h578hc4h5fdh646h67bhc7h64ch5dch674h9dh66h565h699h565hc6h599h555h85h585h5chc8q
+      cert-neutron-metadata-default-cpunode-13: n654h65h665h5f7h646h84h575h9fh668h5fdh5fdhb5h584h5d4hfbh54bhc6h79h6h54h89h67ch674h67bhc7h5b9h57bhfdhb6h554h67ch55bq
+      cert-neutron-metadata-default-cpunode-14: n697h5b8h669h65h64fh594h5dh586h55h6bh59hdbhcch667h574h596h66dh5fh67bh5c6h64h554h676h596h656h5dh79h5c4h547h88h55dh66dq
+      cert-neutron-metadata-default-cpunode-15: n7fh5bdh596h7dhc5h554h597h5fh5b6h77h596h7ch7h658h5cdh568h64dh54fh688h64dh664h54h79h575h5bfh69hcdh5fbhf5h5bdh666h576q
+      cert-neutron-metadata-default-cpunode-16: n666hcfh649h687h7chbch5d6h657h56dh78h87h5b5h68dh656h7h6hb6h65h5d8h654h5b6h559h696h678h69h657h85h5bhb9h646h57bhd6q
+      cert-neutron-metadata-default-cpunode-17: n55fh546hcbh5ch676h66fh679h5bdh654h7h5f9h7dh5ch5c8h547h65dhbdh7bh79h685h685h98h648h556h56fh695h57h5fbh9bh579h54bh689q
+      cert-neutron-metadata-default-edpm-compute-0: n5dbh659h54fhb5h65ch59fh5f9h76h5d8h6chd6h9dhd9hcfh5ffh5c5h57ch5b8h94hd7h695hf7h5cdhbbhfhb6h79h7bh56bh7hb9h66bq
+      cert-ovn-default-cpunode-13: n5dch56ch55dhc4h5d7h79hcch545h578h68h686h66h54fh68h685h5d6h66dh5cch58ch54fh64dhd5h577h559h678h5f5hbfhbfh88h5f4hcch99q
+      cert-ovn-default-cpunode-14: n588h558h58dh647h699h68ch658h555hbfh6ch54h69h57h68bh659hd9h5d7h5ch5cdhdh648h667h5c7h55fhc6h99h5b7h659h5fdh658h66h65fq
+      cert-ovn-default-cpunode-15: n565h84h644h54chcbhfbh694h5b8h64bh76hfch87hb6h646hdbhb5h6dh57ch9hb9hf8h65ch55fh546h75hf8h577h5dch545h689h59bh5dfq
+      cert-ovn-default-cpunode-16: nfdhcdh78h5d9hb9h97h78h56fh79hcbh5c4hddhd9hcdh696h8dh694h674h56dh67ch8h674h55h58dh674h5c4h58ch679h5b9h64bh5d6h58fq
+      cert-ovn-default-cpunode-17: n5d8h57bh656h596h7fh588h5d8h7dhbch76h68ch657h5d8h5b9h94hd6h5c7hc4hdfhc7h67h557h565h59fh66chbh555hb6h5ffh599h657h56q
+      cert-ovn-default-edpm-compute-0: n559h67h574hfbh6bh56fh9hd9h65h686h5f6h657h57ch689h5fchb4h84hbfh5ddh5f6h5dh55fh688h59bhf7h5b5h699h5ddh68fh9h649hc6q
+      libvirt-secret: n67ch96h5c8h6fh54ch5ch5dfhc4hcch6fhf5h5dh697h9h64fhbch565h547hcch59fhfh5bhc6h77h685h77h68fh674hbh5dfh5b7h568q
+      neutron-ovn-metadata-agent-neutron-config: n8dh56dhcch94hd6h684h5f8h9chb7h58ch66h9bhc4h594h54dh648h8ch9dh56h558hb7h69h5cfh58dh5bbh697h5b4h64dh99h5cbh5d8h56cq
+      nova-cell1-compute-config: nfbh6dh5b7h655h695h5dbh686h78h54fh666h565h59ch8bh578h669h67bh654h59bh58h595h54fh574h67bh589h94h58dh59fh668h657h5d4h98hf7q
+      nova-metadata-neutron-config: n68dh57dhdchdch76h546h555h57fhf4h686h85h558h8h558h74h98h5f8h9bh65fh675hdh64hc4h566h557h5d8h64dh55h668h66dh5c5h55q
+      nova-migration-ssh-key: n5d8h8ch59chc8h58fh5f5hcbh654h58fh5c8h5b4h5cbhcfh676h659h56dh58fh5dfh547h5dbh674h8fh587h675h69hf4h55ch5c5hbdh5ffh5b5hbq
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"edpm-live-resize-deploy","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["nova"]}}
+    creationTimestamp: "2026-01-18T22:10:58Z"
+    generation: 1
+    name: edpm-live-resize-deploy
+    namespace: openstack
+    resourceVersion: "803374827"
+    uid: 20d4b2cc-1125-43ac-ba1c-eb32f04bd016
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - nova
+  status:
+    ansibleEEHashes:
+      nova-edpm-live-resize-deploy-openstack-data-plane: ndh5fch546h647h576h678h54bh65dh5c8h5f7h647h5b8hddhdh5bh675hb5h546h56fh6bh58h594h5ch558h55bh689h584h6fh596h8ch685h6fq
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-18T22:15:37Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-18T22:15:37Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-18T22:10:58Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      nova-extra-config: n9dh58h546hdfh655h5c6hffhcbh64fhf8h5c5h546h98h585h598h5bfh58ch5bfh55h54dh67bh674h7ch556hb5hc4hbdh665h5dbh595h656h66q
+    containerImages:
+      EdpmIscsidImage: quay.io/podified-antelope-centos9/openstack-iscsid@sha256:fd9698014e049f37cf1daeae317164a14d7e3603b2b7eeba90257bd854ff589a
+      NovaComputeImage: quay.io/podified-antelope-centos9/openstack-nova-compute@sha256:7b24be0c746bfc1e15ce6bd3db86b04e3e6cb11867883567d43f46867efba70b
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-18T22:15:37Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-18T22:15:37Z"
+        message: Deployment ready for nova service
+        reason: Ready
+        status: "True"
+        type: ServiceNovaDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n58h564h667h597h586hd9h5dbh8fh65bh5b5h544h5chdch676h67dh54ch685hcbh8h687h697hb8h5b4hfdhc8h56dh5d4h67dh55dh59bh96h5cbq
+    observedGeneration: 1
+    secretHashes:
+      nova-cell1-compute-config: nfbh6dh5b7h655h695h5dbh686h78h54fh666h565h59ch8bh578h669h67bh654h59bh58h595h54fh574h67bh589h94h58dh59fh668h657h5d4h98hf7q
+      nova-migration-ssh-key: n5d8h8ch59chc8h58fh5f5hcbh654h58fh5c8h5b4h5cbhcfh676h659h56dh58fh5dfh547h5dbh674h8fh587h675h69hf4h55ch5c5hbdh5ffh5b5hbq
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"enable-gateway-cpunodes-202601152222","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["ovn"]}}
+    creationTimestamp: "2026-01-15T20:22:08Z"
+    generation: 1
+    name: enable-gateway-cpunodes-202601152222
+    namespace: openstack
+    resourceVersion: "798039762"
+    uid: 89d4a911-1f9d-40f7-9a4d-46f82225335a
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - ovn
+  status:
+    ansibleEEHashes:
+      ovn-enable-gateway-cpunodes-202601152222-openstack-data-plane: n556h5d8h65hb7h669h9fh7chb6h6dh566h57fh65fh685h574hc8h568h549h5cfh9bh578hd4h64bh669h5dh564h4h5f6h8h64fh65h5f5h65q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-15T20:23:55Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-15T20:23:55Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-15T20:22:08Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      ovncontroller-config: n57fh545h546h555h678h8bh574h5d7h65fh7ch559h594h66h598h9ch5d6h64dh5d7h668h7ch64fh5d6h59bh5d4h66fhb4h658hb4hbbh665h64fh84q
+    containerImages:
+      OvnControllerImage: quay.io/podified-antelope-centos9/openstack-ovn-controller@sha256:8ead2641d0d1d664170eb44c4cbaa12ba26508e2c567282f265ed4dea1abb5df
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-15T20:23:55Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-15T20:23:55Z"
+        message: Deployment ready for ovn service
+        reason: Ready
+        status: "True"
+        type: ServiceOvnDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: nc6h67h567h96h7ch65fh5bh679h5cdh66h648h588h546h5c6h64h68fh5f7h664hc6h5c7h9h59dh68dh8h8bh544h57h58ch5d6hc8h5ddh5c8q
+    observedGeneration: 1
+    secretHashes:
+      cert-ovn-default-cpunode-13: n5dch56ch55dhc4h5d7h79hcch545h578h68h686h66h54fh68h685h5d6h66dh5cch58ch54fh64dhd5h577h559h678h5f5hbfhbfh88h5f4hcch99q
+      cert-ovn-default-cpunode-14: n588h558h58dh647h699h68ch658h555hbfh6ch54h69h57h68bh659hd9h5d7h5ch5cdhdh648h667h5c7h55fhc6h99h5b7h659h5fdh658h66h65fq
+      cert-ovn-default-cpunode-15: n565h84h644h54chcbhfbh694h5b8h64bh76hfch87hb6h646hdbhb5h6dh57ch9hb9hf8h65ch55fh546h75hf8h577h5dch545h689h59bh5dfq
+      cert-ovn-default-cpunode-16: nfdhcdh78h5d9hb9h97h78h56fh79hcbh5c4hddhd9hcdh696h8dh694h674h56dh67ch8h674h55h58dh674h5c4h58ch679h5b9h64bh5d6h58fq
+      cert-ovn-default-cpunode-17: n5d8h57bh656h596h7fh588h5d8h7dhbch76h68ch657h5d8h5b9h94hd6h5c7hc4hdfhc7h67h557h565h59fh66chbh555hb6h5ffh599h657h56q
+      cert-ovn-default-edpm-compute-0: n559h67h574hfbh6bh56fh9hd9h65h686h5f6h657h57ch689h5fchb4h84hbfh5ddh5f6h5dh55fh688h59bhf7h5b5h699h5ddh68fh9h649hc6q
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"enable-qos-final","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["neutron-metadata"]}}
+    creationTimestamp: "2026-01-12T11:51:51Z"
+    generation: 1
+    name: enable-qos-final
+    namespace: openstack
+    resourceVersion: "792187444"
+    uid: 4fd6ee1a-0f7c-4327-b150-8f6977c6c447
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - neutron-metadata
+  status:
+    ansibleEEHashes:
+      neutron-metadata-enable-qos-final-openstack-data-plane: n56ch5ddh5b7h5d6h677h687h5b5h5b9h5bch5bch5b8h59ch54fhffh5b8h56dh66fhd6h576h658hddhd5h85h694h96hd8h85h58dh64bh86h7bh689q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-12T11:53:17Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-12T11:53:17Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-12T11:51:51Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    containerImages:
+      EdpmNeutronMetadataAgentImage: quay.io/podified-antelope-centos9/openstack-neutron-metadata-agent-ovn@sha256:b626290103a2229243872307a7ec2320e7576a3e73dbbaa9c74433e3340779ca
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-12T11:53:17Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-12T11:53:17Z"
+        message: Deployment ready for neutron-metadata service
+        reason: Ready
+        status: "True"
+        type: ServiceNeutronMetadataDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n668h69hchcch696h64dhd9h74h64ch57fhd7hd9h67ch57h594h66ch9chc5h546h75h5hcch584h596h75h55fh57ch59fh5f5h558h54bh7q
+    observedGeneration: 1
+    secretHashes:
+      cert-neutron-metadata-default-cpunode-13: n654h65h665h5f7h646h84h575h9fh668h5fdh5fdhb5h584h5d4hfbh54bhc6h79h6h54h89h67ch674h67bhc7h5b9h57bhfdhb6h554h67ch55bq
+      cert-neutron-metadata-default-cpunode-14: n697h5b8h669h65h64fh594h5dh586h55h6bh59hdbhcch667h574h596h66dh5fh67bh5c6h64h554h676h596h656h5dh79h5c4h547h88h55dh66dq
+      cert-neutron-metadata-default-cpunode-15: n7fh5bdh596h7dhc5h554h597h5fh5b6h77h596h7ch7h658h5cdh568h64dh54fh688h64dh664h54h79h575h5bfh69hcdh5fbhf5h5bdh666h576q
+      cert-neutron-metadata-default-cpunode-16: n666hcfh649h687h7chbch5d6h657h56dh78h87h5b5h68dh656h7h6hb6h65h5d8h654h5b6h559h696h678h69h657h85h5bhb9h646h57bhd6q
+      cert-neutron-metadata-default-cpunode-17: n55fh546hcbh5ch676h66fh679h5bdh654h7h5f9h7dh5ch5c8h547h65dhbdh7bh79h685h685h98h648h556h56fh695h57h5fbh9bh579h54bh689q
+      cert-neutron-metadata-default-edpm-compute-0: n5dbh659h54fhb5h65ch59fh5f9h76h5d8h6chd6h9dhd9hcfh5ffh5c5h57ch5b8h94hd7h695hf7h5cdhbbhfhb6h79h7bh56bh7hb9h66bq
+      neutron-ovn-metadata-agent-neutron-config: n8dh56dhcch94hd6h684h5f8h9chb7h58ch66h9bhc4h594h54dh648h8ch9dh56h558hb7h69h5cfh58dh5bbh697h5b4h64dh99h5cbh5d8h56cq
+      nova-metadata-neutron-config: n68dh57dhdchdch76h546h555h57fhf4h686h85h558h8h558h74h98h5f8h9bh65fh675hdh64hc4h566h557h5d8h64dh55h668h66dh5c5h55q
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"fix-cms-options-01161154","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["ovn"]}}
+    creationTimestamp: "2026-01-16T09:54:26Z"
+    generation: 1
+    name: fix-cms-options-01161154
+    namespace: openstack
+    resourceVersion: "799020506"
+    uid: 31f4d9c5-8b4c-4aa1-987b-370e92a2f899
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - ovn
+  status:
+    ansibleEEHashes:
+      ovn-fix-cms-options-01161154-openstack-data-plane: ncbhffh5dh66fhfbhd6h679h5c6hc6h5c8h554h568h5d4hdfh5cbh579h66hd5hc4h8fhb4h5b9h64dh79hbbh599h67chcch648h66fh678hdbq
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-16T09:56:20Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-16T09:56:20Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-16T09:54:26Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      ovncontroller-config: n57fh545h546h555h678h8bh574h5d7h65fh7ch559h594h66h598h9ch5d6h64dh5d7h668h7ch64fh5d6h59bh5d4h66fhb4h658hb4hbbh665h64fh84q
+    containerImages:
+      OvnControllerImage: quay.io/podified-antelope-centos9/openstack-ovn-controller@sha256:8ead2641d0d1d664170eb44c4cbaa12ba26508e2c567282f265ed4dea1abb5df
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-16T09:56:20Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-16T09:56:20Z"
+        message: Deployment ready for ovn service
+        reason: Ready
+        status: "True"
+        type: ServiceOvnDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n684h78h657h7dh676h85h65dh9bh68fh5bdh586hbfh5d9h59dhc5h9bh89hc8h549hdh5cbh566hdbh5dbh9h664h568h54bh78h577hb6hc7q
+    observedGeneration: 1
+    secretHashes:
+      cert-ovn-default-cpunode-13: n5dch56ch55dhc4h5d7h79hcch545h578h68h686h66h54fh68h685h5d6h66dh5cch58ch54fh64dhd5h577h559h678h5f5hbfhbfh88h5f4hcch99q
+      cert-ovn-default-cpunode-14: n588h558h58dh647h699h68ch658h555hbfh6ch54h69h57h68bh659hd9h5d7h5ch5cdhdh648h667h5c7h55fhc6h99h5b7h659h5fdh658h66h65fq
+      cert-ovn-default-cpunode-15: n565h84h644h54chcbhfbh694h5b8h64bh76hfch87hb6h646hdbhb5h6dh57ch9hb9hf8h65ch55fh546h75hf8h577h5dch545h689h59bh5dfq
+      cert-ovn-default-cpunode-16: nfdhcdh78h5d9hb9h97h78h56fh79hcbh5c4hddhd9hcdh696h8dh694h674h56dh67ch8h674h55h58dh674h5c4h58ch679h5b9h64bh5d6h58fq
+      cert-ovn-default-cpunode-17: n5d8h57bh656h596h7fh588h5d8h7dhbch76h68ch657h5d8h5b9h94hd6h5c7hc4hdfhc7h67h557h565h59fh66chbh555hb6h5ffh599h657h56q
+      cert-ovn-default-edpm-compute-0: n559h67h574hfbh6bh56fh9hd9h65h686h5f6h657h57ch689h5fchb4h84hbfh5ddh5f6h5dh55fh688h59bhf7h5b5h699h5ddh68fh9h649hc6q
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"fix-ovn-encap-all-04161742","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["ovn"]}}
+    creationTimestamp: "2026-04-16T14:42:19Z"
+    generation: 1
+    name: fix-ovn-encap-all-04161742
+    namespace: openstack
+    resourceVersion: "962828360"
+    uid: 360aa03a-515a-43bb-9820-2776f988c443
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - ovn
+  status:
+    ansibleEEHashes:
+      ovn-fix-ovn-encap-all-04161742-openstack-data-plane: nb8h5c6hbh9fh684h646h675h545hf6h65dh97h685h5b9h58h57chbfh588h54ch54fh57dh57hddh55fh5f7h89h586hffh58dh5c6h549hbbh546q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-04-16T14:44:06Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-04-16T14:44:06Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-04-16T14:42:19Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      ovncontroller-config: n57fh545h546h555h678h8bh574h5d7h65fh7ch559h594h66h598h9ch5d6h64dh5d7h668h7ch64fh5d6h59bh5d4h66fhb4h658hb4hbbh665h64fh84q
+    containerImages:
+      OvnControllerImage: quay.io/podified-antelope-centos9/openstack-ovn-controller@sha256:8ead2641d0d1d664170eb44c4cbaa12ba26508e2c567282f265ed4dea1abb5df
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-04-16T14:44:06Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-04-16T14:44:06Z"
+        message: Deployment ready for ovn service
+        reason: Ready
+        status: "True"
+        type: ServiceOvnDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: nfdh7dh8h588h679hffh655h645h58ch6chbh656h594h5b4h54fhcbh57h68h5d7h599h64fh655hcdh695h568h59h94h5b5h7fh65bh6fh65cq
+    observedGeneration: 1
+    secretHashes:
+      cert-ovn-default-cpunode-13: n5dch56ch55dhc4h5d7h79hcch545h578h68h686h66h54fh68h685h5d6h66dh5cch58ch54fh64dhd5h577h559h678h5f5hbfhbfh88h5f4hcch99q
+      cert-ovn-default-cpunode-14: n588h558h58dh647h699h68ch658h555hbfh6ch54h69h57h68bh659hd9h5d7h5ch5cdhdh648h667h5c7h55fhc6h99h5b7h659h5fdh658h66h65fq
+      cert-ovn-default-cpunode-15: n565h84h644h54chcbhfbh694h5b8h64bh76hfch87hb6h646hdbhb5h6dh57ch9hb9hf8h65ch55fh546h75hf8h577h5dch545h689h59bh5dfq
+      cert-ovn-default-cpunode-16: nfdhcdh78h5d9hb9h97h78h56fh79hcbh5c4hddhd9hcdh696h8dh694h674h56dh67ch8h674h55h58dh674h5c4h58ch679h5b9h64bh5d6h58fq
+      cert-ovn-default-cpunode-17: n5d8h57bh656h596h7fh588h5d8h7dhbch76h68ch657h5d8h5b9h94hd6h5c7hc4hdfhc7h67h557h565h59fh66chbh555hb6h5ffh599h657h56q
+      cert-ovn-default-edpm-compute-0: n559h67h574hfbh6bh56fh9hd9h65h686h5f6h657h57ch689h5fchb4h84hbfh5ddh5f6h5dh55fh688h59bhf7h5b5h699h5ddh68fh9h649hc6q
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"fix-ovn-encap-cpunode13-04161729","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["ovn"]}}
+    creationTimestamp: "2026-04-16T14:29:31Z"
+    generation: 1
+    name: fix-ovn-encap-cpunode13-04161729
+    namespace: openstack
+    resourceVersion: "962812935"
+    uid: b9714f53-359a-426c-b1b3-adb3d2c032bb
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - ovn
+  status:
+    ansibleEEHashes:
+      ovn-fix-ovn-encap-cpunode13-04161729-openstack-data-plane: n697hbch655h58fh66dh66ch59fh654h57dh77h657h694h89h5fbh4h585hc9hddh554h8dh5dfhc5h688hch87h684h8chdch685h57bh544h9q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-04-16T14:31:21Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-04-16T14:31:21Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-04-16T14:29:32Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      ovncontroller-config: n57fh545h546h555h678h8bh574h5d7h65fh7ch559h594h66h598h9ch5d6h64dh5d7h668h7ch64fh5d6h59bh5d4h66fhb4h658hb4hbbh665h64fh84q
+    containerImages:
+      OvnControllerImage: quay.io/podified-antelope-centos9/openstack-ovn-controller@sha256:8ead2641d0d1d664170eb44c4cbaa12ba26508e2c567282f265ed4dea1abb5df
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-04-16T14:31:21Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-04-16T14:31:21Z"
+        message: Deployment ready for ovn service
+        reason: Ready
+        status: "True"
+        type: ServiceOvnDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n66h564hffh597h94h5dhdch5f9h5f9h679h667h555hc4h67fh575hcdh4h5f7h555hbfh658h9fh685h65dhdh9fh5f8h55ch579h5bh56bhfq
+    observedGeneration: 1
+    secretHashes:
+      cert-ovn-default-cpunode-13: n5dch56ch55dhc4h5d7h79hcch545h578h68h686h66h54fh68h685h5d6h66dh5cch58ch54fh64dhd5h577h559h678h5f5hbfhbfh88h5f4hcch99q
+      cert-ovn-default-cpunode-14: n588h558h58dh647h699h68ch658h555hbfh6ch54h69h57h68bh659hd9h5d7h5ch5cdhdh648h667h5c7h55fhc6h99h5b7h659h5fdh658h66h65fq
+      cert-ovn-default-cpunode-15: n565h84h644h54chcbhfbh694h5b8h64bh76hfch87hb6h646hdbhb5h6dh57ch9hb9hf8h65ch55fh546h75hf8h577h5dch545h689h59bh5dfq
+      cert-ovn-default-cpunode-16: nfdhcdh78h5d9hb9h97h78h56fh79hcbh5c4hddhd9hcdh696h8dh694h674h56dh67ch8h674h55h58dh674h5c4h58ch679h5b9h64bh5d6h58fq
+      cert-ovn-default-cpunode-17: n5d8h57bh656h596h7fh588h5d8h7dhbch76h68ch657h5d8h5b9h94hd6h5c7hc4hdfhc7h67h557h565h59fh66chbh555hb6h5ffh599h657h56q
+      cert-ovn-default-edpm-compute-0: n559h67h574hfbh6bh56fh9hd9h65h686h5f6h657h57ch689h5fchb4h84hbfh5ddh5f6h5dh55fh688h59bhf7h5b5h699h5ddh68fh9h649hc6q
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"fix-ovn-encap-final-04161944","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["ovn"]}}
+    creationTimestamp: "2026-04-16T16:44:57Z"
+    generation: 1
+    name: fix-ovn-encap-final-04161944
+    namespace: openstack
+    resourceVersion: "962981365"
+    uid: 8956909a-dedc-4952-b5cd-0d3ace083a5d
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - ovn
+  status:
+    ansibleEEHashes:
+      ovn-fix-ovn-encap-final-04161944-openstack-data-plane: n59ch674h56bh67bhb9h656h95h54hd4h544h5c4h55ch685h5h5dfh8h574h584h5c7h55ch568h568h56ch55fh79h58ch5bh5bfh5cbh5cchd5h666q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-04-16T16:46:46Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-04-16T16:46:46Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-04-16T16:44:58Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      ovncontroller-config: n57fh545h546h555h678h8bh574h5d7h65fh7ch559h594h66h598h9ch5d6h64dh5d7h668h7ch64fh5d6h59bh5d4h66fhb4h658hb4hbbh665h64fh84q
+    containerImages:
+      OvnControllerImage: quay.io/podified-antelope-centos9/openstack-ovn-controller@sha256:8ead2641d0d1d664170eb44c4cbaa12ba26508e2c567282f265ed4dea1abb5df
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-04-16T16:46:46Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-04-16T16:46:46Z"
+        message: Deployment ready for ovn service
+        reason: Ready
+        status: "True"
+        type: ServiceOvnDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n664h5d4h8ch577h5b6h5f4h7dh57bh54h594h598h5ch565h5b7hdfh5ffh657h64h56bhf4hbhf4h5f9h68bhd4h564h5b7h5cdh9ch68fh5fdh57q
+    observedGeneration: 1
+    secretHashes:
+      cert-ovn-default-cpunode-13: n5dch56ch55dhc4h5d7h79hcch545h578h68h686h66h54fh68h685h5d6h66dh5cch58ch54fh64dhd5h577h559h678h5f5hbfhbfh88h5f4hcch99q
+      cert-ovn-default-cpunode-14: n588h558h58dh647h699h68ch658h555hbfh6ch54h69h57h68bh659hd9h5d7h5ch5cdhdh648h667h5c7h55fhc6h99h5b7h659h5fdh658h66h65fq
+      cert-ovn-default-cpunode-15: n565h84h644h54chcbhfbh694h5b8h64bh76hfch87hb6h646hdbhb5h6dh57ch9hb9hf8h65ch55fh546h75hf8h577h5dch545h689h59bh5dfq
+      cert-ovn-default-cpunode-16: nfdhcdh78h5d9hb9h97h78h56fh79hcbh5c4hddhd9hcdh696h8dh694h674h56dh67ch8h674h55h58dh674h5c4h58ch679h5b9h64bh5d6h58fq
+      cert-ovn-default-cpunode-17: n5d8h57bh656h596h7fh588h5d8h7dhbch76h68ch657h5d8h5b9h94hd6h5c7hc4hdfhc7h67h557h565h59fh66chbh555hb6h5ffh599h657h56q
+      cert-ovn-default-edpm-compute-0: n559h67h574hfbh6bh56fh9hd9h65h686h5f6h657h57ch689h5fchb4h84hbfh5ddh5f6h5dh55fh688h59bhf7h5b5h699h5ddh68fh9h649hc6q
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"fix-storage-ip-cpunode13","namespace":"openstack"},"spec":{"nodeSetOverrides":{"openstack-data-plane":{"nodes":["edpm-compute-0"]}},"nodeSets":["openstack-data-plane"],"servicesOverride":["configure-network"]}}
+    creationTimestamp: "2026-03-07T12:40:57Z"
+    generation: 1
+    name: fix-storage-ip-cpunode13
+    namespace: openstack
+    resourceVersion: "889021133"
+    uid: 400202c0-7c9a-43eb-bb35-d37cf632400f
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - configure-network
+  status:
+    ansibleEEHashes:
+      configure-network-fix-storage-ip-cpunode13-openstack-data-plane: n578h685hf4h58fh57ch549hf4h5cch688h5fch5cfh86h697h86hcbh56dhbh67h5b9h647h56ch654h647h5fdh54ch667h58dh685h547h5d6h684h67q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-03-07T12:42:27Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-03-07T12:42:27Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-03-07T12:40:57Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-03-07T12:42:27Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-03-07T12:42:27Z"
+        message: Deployment ready for configure-network service
+        reason: Ready
+        status: "True"
+        type: ServiceConfigureNetworkDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n66h564hffh597h94h5dhdch5f9h5f9h679h667h555hc4h67fh575hcdh4h5f7h555hbfh658h9fh685h65dhdh9fh5f8h55ch579h5bh56bhfq
+    observedGeneration: 1
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"nova-rbd-config-nft-fixed-01122120","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["nova"]}}
+    creationTimestamp: "2026-01-12T19:20:29Z"
+    generation: 1
+    name: nova-rbd-config-nft-fixed-01122120
+    namespace: openstack
+    resourceVersion: "792738333"
+    uid: 03960b39-f769-4e1b-a1ed-890f637d6ffa
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - nova
+  status:
+    ansibleEEHashes:
+      nova-nova-rbd-config-nft-fixed-01122120-openstack-data-plane: nfhd7h5d6h5cch696h66bh668hcfh85hc5h5d6hdbhfdh58ch599h55bhd8hc7h559h65dh677h547h9h598hb7h56fh65ch559h56bh66h597h55bq
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-12T19:24:41Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-12T19:24:41Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-12T19:20:29Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    containerImages:
+      EdpmIscsidImage: quay.io/podified-antelope-centos9/openstack-iscsid@sha256:fd9698014e049f37cf1daeae317164a14d7e3603b2b7eeba90257bd854ff589a
+      NovaComputeImage: quay.io/podified-antelope-centos9/openstack-nova-compute@sha256:7b24be0c746bfc1e15ce6bd3db86b04e3e6cb11867883567d43f46867efba70b
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-12T19:24:41Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-12T19:24:41Z"
+        message: Deployment ready for nova service
+        reason: Ready
+        status: "True"
+        type: ServiceNovaDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: nddh59dh76h57dh59bhfbhc8h5c9h5bbh6hcfh5dch679h75h567h5bdh676h586h685h7ch65ch4h564h696hb8h64ch544h5fch676h669h8ch66bq
+    observedGeneration: 1
+    secretHashes:
+      nova-cell1-compute-config: nfbh6dh5b7h655h695h5dbh686h78h54fh666h565h59ch8bh578h669h67bh654h59bh58h595h54fh574h67bh589h94h58dh59fh668h657h5d4h98hf7q
+      nova-migration-ssh-key: n5d8h8ch59chc8h58fh5f5hcbh654h58fh5c8h5b4h5cbhcfh676h659h56dh58fh5dfh547h5dbh674h8fh587h675h69hf4h55ch5c5hbdh5ffh5b5hbq
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"openstack-data-plane-nova-rbd-config","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["nova"]}}
+    creationTimestamp: "2026-01-12T17:48:11Z"
+    generation: 1
+    name: openstack-data-plane-nova-rbd-config
+    namespace: openstack
+    resourceVersion: "792626854"
+    uid: 0f5647b9-7e97-463b-908d-2693e4722da5
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - nova
+  status:
+    ansibleEEHashes:
+      nova-openstack-data-plane-nova-rbd-config-openstack-data-plane: n5fh5b9h54ch5h57ch59bh5f4h59dh568h688h68h579h55ch644hffh688h686h55h5d8h66fh556h6bh675h678h5d5h5fh66fh77h99h6chf4h6q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-12T17:52:06Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-12T17:52:06Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-12T17:48:11Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    containerImages:
+      EdpmIscsidImage: quay.io/podified-antelope-centos9/openstack-iscsid@sha256:fd9698014e049f37cf1daeae317164a14d7e3603b2b7eeba90257bd854ff589a
+      NovaComputeImage: quay.io/podified-antelope-centos9/openstack-nova-compute@sha256:7b24be0c746bfc1e15ce6bd3db86b04e3e6cb11867883567d43f46867efba70b
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-12T17:52:06Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-12T17:52:06Z"
+        message: Deployment ready for nova service
+        reason: Ready
+        status: "True"
+        type: ServiceNovaDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n58fh5fbh694h645h554h57dh549h5cbhb9hbfh647h66h5f5h5fbh5cdh577hdh86h585h86h54dh68dh674h697h56bh695hb4h5f5h666h7fh5f6h67q
+    observedGeneration: 1
+    secretHashes:
+      nova-cell1-compute-config: nfbh6dh5b7h655h695h5dbh686h78h54fh666h565h59ch8bh578h669h67bh654h59bh58h595h54fh574h67bh589h94h58dh59fh668h657h5d4h98hf7q
+      nova-migration-ssh-key: n5d8h8ch59chc8h58fh5f5hcbh654h58fh5c8h5b4h5cbhcfh676h659h56dh58fh5dfh547h5dbh674h8fh587h675h69hf4h55ch5c5hbdh5ffh5b5hbq
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"openstack-data-plane-rbd-ssh-final","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["nova"]}}
+    creationTimestamp: "2026-01-13T08:26:36Z"
+    generation: 1
+    name: openstack-data-plane-rbd-ssh-final
+    namespace: openstack
+    resourceVersion: "793686273"
+    uid: 45565267-3fc1-42a5-878c-44aa92a6ea12
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - nova
+  status:
+    ansibleEEHashes:
+      nova-openstack-data-plane-rbd-ssh-final-openstack-data-plane: n85h5d7h5b5h66bhf8h679h665h548h5b5h5cdh688h58ch644h646h9fh64ch5ch686h5b9h659h686h565h647h5d9h6bh685hcch5b8h64fh678h5bch559q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-13T08:30:32Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-13T08:30:32Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-13T08:26:36Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      nova-extra-config: n9dh58h546hdfh655h5c6hffhcbh64fhf8h5c5h546h98h585h598h5bfh58ch5bfh55h54dh67bh674h7ch556hb5hc4hbdh665h5dbh595h656h66q
+    containerImages:
+      EdpmIscsidImage: quay.io/podified-antelope-centos9/openstack-iscsid@sha256:fd9698014e049f37cf1daeae317164a14d7e3603b2b7eeba90257bd854ff589a
+      NovaComputeImage: quay.io/podified-antelope-centos9/openstack-nova-compute@sha256:7b24be0c746bfc1e15ce6bd3db86b04e3e6cb11867883567d43f46867efba70b
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-13T08:30:32Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-13T08:30:32Z"
+        message: Deployment ready for nova service
+        reason: Ready
+        status: "True"
+        type: ServiceNovaDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n545h66dh584h578h5d9h58fhd9h5dbh59bh5fch5f9h5ffhdfh56bh59ch665h669h5cchf7h5fhch6ch669h654h57fh669h64ch64dh56dh64fh656h59dq
+    observedGeneration: 1
+    secretHashes:
+      nova-cell1-compute-config: nfbh6dh5b7h655h695h5dbh686h78h54fh666h565h59ch8bh578h669h67bh654h59bh58h595h54fh574h67bh589h94h58dh59fh668h657h5d4h98hf7q
+      nova-migration-ssh-key: n5d8h8ch59chc8h58fh5f5hcbh654h58fh5c8h5b4h5cbhcfh676h659h56dh58fh5dfh547h5dbh674h8fh587h675h69hf4h55ch5c5hbdh5ffh5b5hbq
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"per-node-gateway-fix-v2-01161429","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["ovn"]}}
+    creationTimestamp: "2026-01-16T12:29:16Z"
+    generation: 1
+    name: per-node-gateway-fix-v2-01161429
+    namespace: openstack
+    resourceVersion: "799206887"
+    uid: d367f9da-4566-4f5c-82df-7008014fd070
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - ovn
+  status:
+    ansibleEEHashes:
+      ovn-per-node-gateway-fix-v2-01161429-openstack-data-plane: nbfh65dh658hfh698h578h656h99h5b4h5d5h5c5h55ch555hd8h58bh696hb5h58h588hf4hc5h76h6h5cch8bh64dh559h6bh576h6ch65bhd9q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2026-01-16T12:31:15Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-01-16T12:31:15Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-01-16T12:29:16Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    configMapHashes:
+      ovncontroller-config: n57fh545h546h555h678h8bh574h5d7h65fh7ch559h594h66h598h9ch5d6h64dh5d7h668h7ch64fh5d6h59bh5d4h66fhb4h658hb4hbbh665h64fh84q
+    containerImages:
+      OvnControllerImage: quay.io/podified-antelope-centos9/openstack-ovn-controller@sha256:8ead2641d0d1d664170eb44c4cbaa12ba26508e2c567282f265ed4dea1abb5df
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2026-01-16T12:31:15Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2026-01-16T12:31:15Z"
+        message: Deployment ready for ovn service
+        reason: Ready
+        status: "True"
+        type: ServiceOvnDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n5bdhc5h58ch567h58bh5ffh56hd9h66fh676h596hdfhb7h99h66bh689hd6h5f9h5ddh5dbh59dhf5h587h546h697h96h77h9bh6bh64chd9h5d8q
+    observedGeneration: 1
+    secretHashes:
+      cert-ovn-default-cpunode-13: n5dch56ch55dhc4h5d7h79hcch545h578h68h686h66h54fh68h685h5d6h66dh5cch58ch54fh64dhd5h577h559h678h5f5hbfhbfh88h5f4hcch99q
+      cert-ovn-default-cpunode-14: n588h558h58dh647h699h68ch658h555hbfh6ch54h69h57h68bh659hd9h5d7h5ch5cdhdh648h667h5c7h55fhc6h99h5b7h659h5fdh658h66h65fq
+      cert-ovn-default-cpunode-15: n565h84h644h54chcbhfbh694h5b8h64bh76hfch87hb6h646hdbhb5h6dh57ch9hb9hf8h65ch55fh546h75hf8h577h5dch545h689h59bh5dfq
+      cert-ovn-default-cpunode-16: nfdhcdh78h5d9hb9h97h78h56fh79hcbh5c4hddhd9hcdh696h8dh694h674h56dh67ch8h674h55h58dh674h5c4h58ch679h5b9h64bh5d6h58fq
+      cert-ovn-default-cpunode-17: n5d8h57bh656h596h7fh588h5d8h7dhbch76h68ch657h5d8h5b9h94hd6h5c7hc4hdfhc7h67h557h565h59fh66chbh555hb6h5ffh599h657h56q
+      cert-ovn-default-edpm-compute-0: n559h67h574hfbh6bh56fh9hd9h65h686h5f6h657h57ch689h5fchb4h84hbfh5ddh5f6h5dh55fh688h59bhf7h5b5h699h5ddh68fh9h649hc6q
+- apiVersion: dataplane.openstack.org/v1beta1
+  kind: OpenStackDataPlaneDeployment
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"dataplane.openstack.org/v1beta1","kind":"OpenStackDataPlaneDeployment","metadata":{"annotations":{},"name":"update-ceilometer-config","namespace":"openstack"},"spec":{"nodeSets":["openstack-data-plane"],"servicesOverride":["telemetry"]}}
+    creationTimestamp: "2025-12-18T20:43:58Z"
+    generation: 1
+    name: update-ceilometer-config
+    namespace: openstack
+    resourceVersion: "682239023"
+    uid: 07830f99-cc85-4797-b897-aa1c436df46c
+  spec:
+    backoffLimit: 6
+    deploymentRequeueTime: 15
+    nodeSets:
+    - openstack-data-plane
+    preserveJobs: true
+    servicesOverride:
+    - telemetry
+  status:
+    ansibleEEHashes:
+      telemetry-update-ceilometer-config-openstack-data-plane: n669hfdh5bdh54bh5c5h5b7h58bh555h57bh666h585hd7h5fch569h648h684h664h687h88h699h575h556h8dh565h68bh574h5dh694hdfh5b6h54dh566q
+    bmhRefHashes:
+      openstack-data-plane: ""
+    conditions:
+    - lastTransitionTime: "2025-12-18T20:46:38Z"
+      message: Setup complete
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2025-12-18T20:46:38Z"
+      message: Deployment completed
+      reason: Ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2025-12-18T20:43:58Z"
+      message: Input data complete
+      reason: Ready
+      status: "True"
+      type: InputReady
+    containerImages:
+      CeilometerComputeImage: quay.io/podified-antelope-centos9/openstack-ceilometer-compute@sha256:b093fb09d55a69b41049084a7672ac37b92cb2d40425f3494091f2cc7ce77484
+      EdpmNodeExporterImage: quay.io/prometheus/node-exporter@sha256:39c642b2b337e38c18e80266fb14383754178202f40103646337722a594d984c
+    deployed: true
+    deployedVersion: 0.4.0-1762255311
+    nodeSetConditions:
+      openstack-data-plane:
+      - lastTransitionTime: "2025-12-18T20:46:38Z"
+        message: Deployment completed
+        reason: Ready
+        status: "True"
+        type: NodeSetDeploymentReady
+      - lastTransitionTime: "2025-12-18T20:46:38Z"
+        message: Deployment ready for telemetry service
+        reason: Ready
+        status: "True"
+        type: ServiceTelemetryDeploymentReady
+    nodeSetHashes:
+      openstack-data-plane: n5cbh5f8h5c6hf5h66bh5d4h644h5d6hcbh5d6hd9h684hf7h9bhc6h58fh78h74h564h59dh545h66bh68fh576h5dbh676h694hddh5bch5d8hd9h59bq
+    observedGeneration: 1
+    secretHashes:
+      ceilometer-compute-config-data: n5b4h548h667hd5h676h58fh694h59bh5b5h5c8hbh696h58h5fh68h699hb4h56h67dh547h67fh595hb9h669h5dch578h66fh85hcch579h695h657q
+      cert-telemetry-default-cpunode-13: n54fh79h6ch685hffh555h597hb8h695h78hfbh648h69h68ch77h5f6h5bch99hddhfh594h68dh5fh66bh549h94h76h5bh599hb7h5b6h79q
+      cert-telemetry-default-edpm-compute-0: n596h565h66ch5bch578hf8h68fh58fhbh79h5f8h5f7h67fh659h68dh78h558h5b5h9fh5b6hc9h685h547h5f6h54bhdbhf5h68hf7h7bh85hbdq
+kind: List
+metadata:
+  resourceVersion: ""
